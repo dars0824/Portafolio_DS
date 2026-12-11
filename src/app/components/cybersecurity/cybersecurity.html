@@ -11,7 +11,7 @@
     <h2>Formación en seguridad y redes</h2>
   </header>
 
-  <ul class="cyber__cards">
+  <ul class="cyber__cards" appReveal>
     @for (credential of credentials; track credential.title) {
     <li>
       <a class="cyber__card" [href]="credential.href" target="_blank" rel="noopener noreferrer">

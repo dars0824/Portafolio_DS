@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 interface ProjectLink {
   label: string;
@@ -19,8 +20,7 @@ interface ProjectItem {
 
 @Component({
   selector: 'app-projects',
-  standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
   changeDetection: ChangeDetectionStrategy.OnPush

@@ -173,3 +173,14 @@ Pediste que el video del inicio **no** esté en bucle y que, como en Core Dental
 
 **Espera tu confirmación**
 - El párrafo final: "Conozco cómo funciona una red de fibra óptica GPON, desde la OLT y sus puertos PON hasta los splitters y las ONT de los clientes, y cómo se configura y se le da soporte." No se escribió nada sobre trabajo en un ISP ni instalaciones de fibra. Si confirmas experiencia real, se agrega.
+
+## Paso 7 · Animaciones del resto de secciones
+
+**Hecho**
+- Nueva directiva `RevealDirective` (`[appReveal]`, `directives/reveal.directive.ts`): sus hijos directos aparecen con un desplazamiento de 24 px y opacidad, en grupo con `ScrollTrigger.batch` y `stagger` de 0.08 s. No anima `filter` ni sombras. Solo oculta lo que todavía está debajo del borde inferior, así que lo que ya se ve o lo que quedó arriba al saltar con el menú no parpadea. Se usa en Habilidades, Educación, Experiencia, Proyectos, Contacto y en las tarjetas de la Zona Ciberseguridad.
+- Se borró la directiva `appScrollSpy` (`directives/scroll-spy.directive.ts`) y los estilos `.reveal` de `styles.css`.
+- Experiencia: `simple-parallax-js` se reemplazó por un parallax leve con ScrollTrigger (la foto, ampliada al 112 %, se mueve ±5 % dentro de su marco, `scrub: 0.6`). El zoom al pasar el mouse sigue funcionando: usa la propiedad CSS `scale` y no choca con el `transform` de GSAP. Se desinstaló `simple-parallax-js`.
+- Educación: la línea de progreso de la línea de tiempo ya no usa listeners de `scroll` y `resize` propios; ahora es un tween de ScrollTrigger sobre `--timeline-progress`. El botón "Mostrar más" usa un signal y `aria-expanded` se enlaza como atributo.
+- El menú superior y la navegación por puntos ya compartían un solo observador (`SectionStateService`, Paso 3).
+- Con reduced-motion no se oculta ni se mueve nada; la línea de tiempo se muestra completa.
+- Verificado en el navegador: las tarjetas de Habilidades bajo el borde empiezan ocultas y aparecen en cascada al hacer scroll; la línea de Educación llega a 1 al pasarla; la foto de Experiencia se desplaza.

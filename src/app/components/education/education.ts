@@ -1,11 +1,17 @@
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
-  OnDestroy,
-  ViewChild
+  NgZone,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild
 } from '@angular/core';
+import { gsap, prefersReducedMotion } from '../../core/gsap';
+import { RevealDirective } from '../../directives/reveal.directive';
 import { DIPLOMA_FILES, type DiplomaPhoto } from '../../shared/photo-assets';
 
 interface EducationEntry {
@@ -23,35 +29,29 @@ interface EducationEntry {
 
 @Component({
   selector: 'app-education',
-  standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './education.html',
   styleUrl: './education.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class EducationComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('timelineList')
-  private timelineListRef?: ElementRef<HTMLOListElement>;
+export class EducationComponent {
+  private readonly timelineList = viewChild<ElementRef<HTMLOListElement>>('timelineList');
+  private readonly zone = inject(NgZone);
+  private progressTween?: gsap.core.Tween;
 
-  private rafId?: number;
+  protected readonly showAll = signal(false);
+  protected readonly timelineToShow = computed(() =>
+    this.showAll() ? this.timeline : this.timeline.slice(0, 5)
+  );
 
-  protected showAll = false;
-
-  protected get timelineToShow(): EducationEntry[] {
-    return this.showAll ? this.timeline : this.timeline.slice(0, 5);
+  constructor() {
+    afterNextRender(() => this.initializeProgress());
+    inject(DestroyRef).onDestroy(() => this.progressTween?.kill());
   }
 
   protected toggleShowAll(): void {
-    this.showAll = !this.showAll;
+    this.showAll.update((value) => !value);
   }
-
-  private readonly scrollHandler = (): void => {
-    this.scheduleProgressUpdate();
-  };
-
-  private readonly resizeHandler = (): void => {
-    this.scheduleProgressUpdate();
-  };
 
   protected readonly timeline: EducationEntry[] = [
     {
@@ -269,48 +269,29 @@ export class EducationComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-  ngAfterViewInit(): void {
-    this.updateTimelineProgress();
-    window.addEventListener('scroll', this.scrollHandler, { passive: true });
-    window.addEventListener('resize', this.resizeHandler, { passive: true });
-  }
-
-  ngOnDestroy(): void {
-    window.removeEventListener('scroll', this.scrollHandler);
-    window.removeEventListener('resize', this.resizeHandler);
-
-    if (this.rafId) {
-      window.cancelAnimationFrame(this.rafId);
-    }
-  }
-
-  private scheduleProgressUpdate(): void {
-    if (this.rafId) {
+  /** La línea de la línea de tiempo se llena con el scroll (de "top 24%" a "bottom 74%"). */
+  private initializeProgress(): void {
+    const list = this.timelineList()?.nativeElement;
+    if (!list) {
       return;
     }
 
-    this.rafId = window.requestAnimationFrame(() => {
-      this.rafId = undefined;
-      this.updateTimelineProgress();
+    if (prefersReducedMotion()) {
+      list.style.setProperty('--timeline-progress', '1');
+      return;
+    }
+
+    this.zone.runOutsideAngular(() => {
+      this.progressTween = gsap.fromTo(
+        list,
+        { '--timeline-progress': 0 },
+        {
+          '--timeline-progress': 1,
+          ease: 'none',
+          scrollTrigger: { trigger: list, start: 'top 24%', end: 'bottom 74%', scrub: true }
+        }
+      );
     });
-  }
-
-  private updateTimelineProgress(): void {
-    const timelineList = this.timelineListRef?.nativeElement;
-    if (!timelineList) {
-      return;
-    }
-
-    const rect = timelineList.getBoundingClientRect();
-    const viewportHeight = window.innerHeight;
-    const startY = viewportHeight * 0.24;
-    const endY = viewportHeight * 0.74;
-    const travel = rect.height + (startY - endY);
-
-    const rawProgress = (startY - rect.top) / Math.max(travel, 1);
-    const progress = Math.min(1, Math.max(0, rawProgress));
-
-    timelineList.style.setProperty('--timeline-progress', progress.toFixed(3));
   }
 
   protected credentialPreviewSrc(credential: DiplomaPhoto): string {

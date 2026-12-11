@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 interface SkillCard {
   name: string;
@@ -9,8 +10,7 @@ interface SkillCard {
 
 @Component({
   selector: 'app-skills',
-  standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './skills.html',
   styleUrl: './skills.css',
   changeDetection: ChangeDetectionStrategy.OnPush

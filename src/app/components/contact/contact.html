@@ -4,7 +4,7 @@
     <h2>Construyamos algo serio</h2>
   </header>
 
-  <div class="contact-grid">
+  <div class="contact-grid" appReveal>
     @for (channel of channels; track channel.label) {
     <a class="contact-card" [href]="channel.href" target="_blank"
       rel="noopener">

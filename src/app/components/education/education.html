@@ -4,8 +4,8 @@
     <h2>Formación y certificaciones</h2>
   </header>
 
-  <ol #timelineList class="timeline__list">
-    @for (entry of timelineToShow; track entry.program) {
+  <ol #timelineList class="timeline__list" appReveal>
+    @for (entry of timelineToShow(); track entry.program) {
     <li class="timeline__item">
       <span class="timeline__dot"></span>
       <article>
@@ -60,7 +60,7 @@
   </ol>
 
   <div class="timeline__footer">
-    @if (!showAll && timeline.length > 5) {
+    @if (!showAll() && timeline.length > 5) {
     <div class="timeline__fade" aria-hidden="true"></div>
     }
     @if (timeline.length > 5) {
@@ -68,8 +68,8 @@
       class="timeline__toggle"
       type="button"
       (click)="toggleShowAll()"
-      aria-expanded="{{ showAll }}">
-      {{ showAll ? 'Mostrar menos' : 'Mostrar más' }}
+      [attr.aria-expanded]="showAll()">
+      {{ showAll() ? 'Mostrar menos' : 'Mostrar más' }}
     </button>
     }
   </div>

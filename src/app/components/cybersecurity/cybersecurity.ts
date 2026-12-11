@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 import { DIPLOMA_FILES } from '../../shared/photo-assets';
 import { SEQUENCES } from '../../shared/sequences.generated';
@@ -14,7 +15,7 @@ interface CyberCredential {
 
 @Component({
   selector: 'app-cybersecurity',
-  imports: [ScrollSequenceComponent, NgOptimizedImage],
+  imports: [ScrollSequenceComponent, NgOptimizedImage, RevealDirective],
   templateUrl: './cybersecurity.html',
   styleUrl: './cybersecurity.css',
   changeDetection: ChangeDetectionStrategy.OnPush

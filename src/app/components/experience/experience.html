@@ -4,13 +4,12 @@
     <h2>Experiencia profesional</h2>
   </header>
 
-  <div class="experience-grid">
+  <div class="experience-grid" appReveal>
     @for (item of experience; track item.role) {
-    <article class="experience-card reveal" appScrollSpy>
+    <article class="experience-card">
       @if (item.imageSrc) {
       <div class="experience-card__media" aria-hidden="true">
         <img
-          #parallaxImage
           class="experience-card__image"
           [class.experience-card__image--logo]="item.company === 'RAMVAR Computadoras SRL'"
           [src]="item.imageSrc"
