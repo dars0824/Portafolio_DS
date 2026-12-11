@@ -275,3 +275,17 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
 - Ruta de inicio sin carga diferida.
 - `robots.txt` y `sitemap.xml`.
 - Los cuadros de los videos empiezan a bajar 1.5 s después del evento `load`, o al primer gesto del visitante; mientras tanto se ve el póster.
+
+## Paso 8 (parte 2): segunda ronda contra los tirones (video del usuario)
+
+**Pedido:** seguía habiendo tirones (con video). Quitar el Liquid Glass de todo menos el menú.
+
+**Medición nueva:** Chrome con ventana y GPU real en la misma computadora, a 1504×860 (DPR 1.5, como la pantalla del video), haciendo el primer scroll desde arriba sin nada precargado. El video era de `localhost:4200` (`ng serve`, modo desarrollo). En ese modo hubo 27 % de cuadros lentos; en el build de producción, 2 %. El modo desarrollo es mucho más lento por diseño, así que la experiencia real se juzga con `npm run build` o con el sitio publicado.
+
+**Arreglos:**
+1. **Liquid Glass solo en el menú lateral.** Tarjetas, bloques, botones, terminal, créditos, pie y botón Subir vuelven al estilo anterior (degradados y bordes sólidos, sin `backdrop-filter`). También se quitaron los `blur()` que Experiencia ya tenía antes del vidrio. Los tokens `--glass-*` quedan solo para el menú.
+2. **Secciones con `@defer` escalonadas.** Antes cada sección se dibujaba al entrar en pantalla y eso congelaba el scroll 100–180 ms (Inicio→Habilidades, Contacto, Ciberseguridad). Ahora se dibujan tras la carga, una cada 400 ms desde los 2 s, o al entrar en pantalla si eso pasa antes. Cuadros largos en el primer scroll: de 19 a 5.
+3. **Certificados.** Vistas previas WebP de 1000 px (42–72 KB). Además se bajan y decodifican de a una en tiempo libre antes de llegar a ellas.
+4. **Riel de Educación.** El relleno con `scaleY` y un brillo de ~4000 px de alto hacía que la GPU redibujara la capa entera (139 ms en la traza). Ahora el relleno se desliza con `translateY` dentro de la pista recortada (`overflow: hidden`), con `will-change` en el relleno y la cápsula.
+
+**Resultado (GPU real, producción):** el peor cuadro bajó de 184 ms a 67 ms; en Educación el peor queda en 33 ms. Los cuadros lentos quedan entre 1 % y 2 %.

@@ -8,11 +8,10 @@
 .project-card {
   border-radius: 0.9rem;
   overflow: hidden;
-  border: 1px solid var(--glass-edge);
+  border: 1px solid rgba(0, 255, 198, 0.22);
+  background: rgba(8, 12, 20, 0.76);
   transform-style: preserve-3d;
   transition: border-color 220ms ease, box-shadow 220ms ease;
-  background: var(--glass-fill), var(--glass-tint-soft);
-  box-shadow: var(--glass-shadow);
 }
 
 .project-card__body {

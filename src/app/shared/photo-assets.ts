@@ -10,7 +10,7 @@ const DIPLOMA_FOLDER = '/shared/fotos/diplomas';
 const diplomaPath = (fileName: string): string => `${DIPLOMA_FOLDER}/${fileName}`;
 
 /**
- * Vistas previas livianas (WebP de hasta 1200 px) generadas a partir de las de `public/shared`, que
+ * Vistas previas livianas (WebP de hasta 1000 px) generadas a partir de las de `public/shared`, que
  * no se tocan: los enlaces siguen abriendo el certificado original.
  */
 const webPreview = (fileName: string): string => `/img/diplomas/${fileName}`;

@@ -1,3 +1,15 @@
+/* Variante con vidrio esmerilado sobre la base global de .content-block. */
+.content-block {
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(135deg, rgba(10, 17, 27, 0.78), rgba(9, 14, 23, 0.66));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 52px rgba(1, 8, 17, 0.42),
+    0 0 0 1px rgba(0, 212, 255, 0.08);
+}
+
 .experience-grid {
   margin-top: 1.5rem;
   display: grid;
@@ -7,21 +19,27 @@
 
 .experience-card {
   display: grid;
-  align-content: start;
   gap: 0.9rem;
   padding: 1.15rem;
   border-radius: 1rem;
-  border: 1px solid var(--glass-edge);
-  transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease, background 260ms ease;
-  background: var(--glass-fill), var(--glass-tint-soft);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid rgba(0, 255, 198, 0.2);
+  background: rgba(10, 15, 24, 0.72);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background 260ms ease;
 }
 
 .experience-card:hover {
   transform: translateY(-5px);
   border-color: rgba(0, 212, 255, 0.62);
-  background: var(--glass-fill), var(--glass-tint);
-  box-shadow: var(--glass-shadow-lift);
+  background: rgba(13, 20, 32, 0.84);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(0, 212, 255, 0.14),
+    0 0 24px rgba(0, 212, 255, 0.08);
 }
 
 .experience-card__media {

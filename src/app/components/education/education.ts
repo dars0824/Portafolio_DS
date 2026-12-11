@@ -55,6 +55,7 @@ export class EducationComponent {
     afterNextRender(() => {
       this.initializeProgress();
       this.bindDots();
+      this.warmUpCertificates();
     });
     inject(DestroyRef).onDestroy(() => {
       this.progress?.scrollTrigger?.kill();
@@ -66,7 +67,13 @@ export class EducationComponent {
   protected toggleShowAll(): void {
     this.showAll.update((value) => !value);
     // Cambian los elementos de la lista: se vuelven a enlazar sus puntos tras el render.
-    afterNextRender(() => this.bindDots(), { injector: this.injector });
+    afterNextRender(
+      () => {
+        this.bindDots();
+        this.warmUpCertificates();
+      },
+      { injector: this.injector }
+    );
   }
 
   protected readonly timeline: EducationEntry[] = [
@@ -300,7 +307,7 @@ export class EducationComponent {
     }
 
     if (prefersReducedMotion()) {
-      gsap.set(fill, { scaleY: 1 });
+      gsap.set(fill, { y: 0, yPercent: 0 });
       return;
     }
 
@@ -316,7 +323,7 @@ export class EducationComponent {
             invalidateOnRefresh: true
           }
         })
-        .fromTo(fill, { scaleY: 0 }, { scaleY: 1 }, 0)
+        .fromTo(fill, { y: 0, yPercent: -100 }, { y: 0, yPercent: 0 }, 0)
         .fromTo(head, { y: 0 }, { y: () => rail.offsetHeight }, 0);
     });
   }
@@ -346,6 +353,36 @@ export class EducationComponent {
         })
       );
     });
+  }
+
+  /**
+   * Las vistas previas de los certificados se bajan y decodifican de a una en tiempo libre, antes
+   * de llegar a ellas: decodificarlas justo al aparecer congelaba el scroll unos 150 ms.
+   */
+  private warmUpCertificates(): void {
+    const images = Array.from(
+      this.timelineList()?.nativeElement.querySelectorAll<HTMLImageElement>('img.timeline__credential-preview') ?? []
+    ).filter((image) => !image.dataset['warm']);
+    const idle = (callback: () => void): void => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(callback, { timeout: 2000 });
+      } else {
+        window.setTimeout(callback, 200);
+      }
+    };
+    const next = (): void => {
+      const image = images.shift();
+      if (!image) {
+        return;
+      }
+      image.dataset['warm'] = '1';
+      image.loading = 'eager';
+      image
+        .decode()
+        .catch(() => undefined)
+        .finally(() => idle(next));
+    };
+    this.zone.runOutsideAngular(() => idle(next));
   }
 
   protected credentialPreviewSrc(credential: DiplomaPhoto): string {

@@ -66,16 +66,15 @@
 .hero__button {
   border-radius: 0.82rem;
   padding: 0.7rem 1.05rem;
-  border: 1px solid var(--glass-edge);
+  border: 1px solid rgba(0, 255, 198, 0.45);
+  background: rgba(11, 15, 25, 0.55);
   color: var(--text-main);
   cursor: pointer;
   transition: transform 240ms ease, border-color 240ms ease;
-  background: var(--glass-fill), var(--glass-tint-soft);
-  box-shadow: var(--glass-shadow);
 }
 
 .hero__button--primary {
-  background: var(--glass-fill), linear-gradient(120deg, rgba(0, 212, 255, 0.24), rgba(0, 255, 198, 0.18));
+  background: linear-gradient(120deg, rgba(0, 212, 255, 0.3), rgba(0, 255, 198, 0.24));
 }
 
 .hero__button:hover {

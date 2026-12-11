@@ -10,14 +10,14 @@
   --font-body: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Vidrio (estilo Liquid Glass): reflejo arriba a la izquierda, tinte oscuro para el contraste del
-     texto y un borde de luz. El desenfoque real (--glass-blur) solo lo usan los elementos fijos y
-     pequeños (menú lateral, botón Subir): en bloques grandes hacía que el scroll diera tirones. */
+  /* Vidrio (estilo Liquid Glass), solo para el menú lateral: reflejo arriba a la izquierda, tinte
+     oscuro para el contraste del texto, desenfoque con saturación y un borde de luz. En tarjetas y
+     bloques grandes el desenfoque hacía que el scroll diera tirones, así que ahí no se usa. */
   --glass-fill:
     radial-gradient(130% 80% at 0% 0%, rgba(255, 255, 255, 0.13), transparent 55%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 60%, rgba(0, 212, 255, 0.05));
-  --glass-tint: rgba(12, 18, 31, 0.6);
-  --glass-tint-soft: rgba(12, 18, 31, 0.48);
+  --glass-tint: rgba(12, 18, 31, 0.46);
+  --glass-tint-soft: rgba(12, 18, 31, 0.34);
   --glass-tint-strong: rgba(6, 10, 18, 0.72);
   --glass-edge: rgba(214, 240, 255, 0.17);
   --glass-blur: blur(22px) saturate(180%);
@@ -93,11 +93,10 @@ button {
 
 /* Tarjeta de sección compartida por Habilidades, Educación, Experiencia, Proyectos, Contacto y Ciberseguridad. */
 .content-block {
-  border: 1px solid var(--glass-edge);
+  border: 1px solid rgba(0, 212, 255, 0.26);
   border-radius: 1.2rem;
   padding: clamp(1rem, 2vw, 1.5rem);
-  background: var(--glass-fill), var(--glass-tint);
-  box-shadow: var(--glass-shadow);
+  background: linear-gradient(135deg, rgba(9, 16, 28, 0.84), rgba(8, 13, 23, 0.66));
 }
 
 .content-block__header p {

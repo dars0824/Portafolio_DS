@@ -86,12 +86,11 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0.68rem 0.8rem;
-  border: 1px solid var(--glass-edge);
+  border: 1px solid rgba(0, 212, 255, 0.35);
   border-radius: 0.86rem;
+  background: rgba(6, 10, 16, 0.9);
   font-family: var(--font-mono);
   font-size: 0.84rem;
-  background: var(--glass-fill), var(--glass-tint-strong);
-  box-shadow: var(--glass-shadow);
 }
 
 .home__prompt {
@@ -157,15 +156,15 @@
 
 .section-slot__placeholder {
   border-radius: 1rem;
-  border: 1px dashed var(--glass-edge);
+  border: 1px dashed rgba(0, 212, 255, 0.45);
   min-height: 180px;
   display: grid;
   place-items: center;
   color: var(--text-soft);
+  background: rgba(8, 12, 19, 0.56);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   font-family: var(--font-mono);
-  background: var(--glass-fill), var(--glass-tint-soft);
 }
 
 @keyframes blink-cursor {
