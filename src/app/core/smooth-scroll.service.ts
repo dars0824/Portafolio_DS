@@ -11,6 +11,7 @@ import { ScrollTrigger, gsap, prefersReducedMotion } from './gsap';
 export class SmoothScrollService {
   private readonly zone = inject(NgZone);
   private lenis?: Lenis;
+  private glideTimer?: number;
   private readonly tick = (time: number): void => {
     this.lenis?.raf(time * 1000);
   };
@@ -48,7 +49,7 @@ export class SmoothScrollService {
     const offset = sectionId === 'home' ? 0 : -this.menuHeight();
 
     if (this.lenis) {
-      this.glideTo(target, offset, 1.2, 3);
+      this.glideTo(target, offset, 1.2, 4);
       return;
     }
 
@@ -57,20 +58,29 @@ export class SmoothScrollService {
   }
 
   /**
-   * Las secciones con @defer crecen al cargarse mientras se hace el recorrido, así que el destino
-   * se mueve: al terminar se comprueba y, si quedó corto, se reajusta (hasta `retries` veces).
+   * Las secciones con @defer crecen al cargarse durante el recorrido (el destino se mueve) y el
+   * `ScrollTrigger.refresh()` que eso provoca puede cortar la animación de Lenis. Por eso no se
+   * confía en `onComplete`: al acabar el tiempo se comprueba si llegó y, si no, se reintenta.
    */
   private glideTo(target: HTMLElement, offset: number, duration: number, retries: number): void {
-    this.lenis?.scrollTo(target, {
-      offset,
-      duration,
-      onComplete: () => {
-        const miss = Math.abs(target.getBoundingClientRect().top + offset);
-        if (miss > 4 && retries > 0) {
-          this.glideTo(target, offset, 0.5, retries - 1);
-        }
+    const lenis = this.lenis;
+    if (!lenis) {
+      return;
+    }
+    window.clearTimeout(this.glideTimer);
+    lenis.scrollTo(target, { offset, duration });
+
+    const check = (): void => {
+      if (lenis.isScrolling) {
+        this.glideTimer = window.setTimeout(check, 150);
+        return;
       }
-    });
+      const miss = Math.abs(target.getBoundingClientRect().top + offset);
+      if (miss > 4 && retries > 0) {
+        this.glideTo(target, offset, 0.6, retries - 1);
+      }
+    };
+    this.glideTimer = window.setTimeout(check, duration * 1000 + 200);
   }
 
   scrollToTop(): void {

@@ -1,15 +1,28 @@
-<div class="content-block cyber">
+<app-scroll-sequence
+  [desktop]="desktop"
+  [mobile]="mobile"
+  [length]="300"
+  [captions]="captions"
+  ariaLabel="Un núcleo de datos rodeado por un escudo hexagonal que detiene los paquetes rojos y deja pasar los limpios" />
+
+<div class="cyber content-block">
   <header class="content-block__header">
     <p>Zona Ciberseguridad</p>
-    <h2>Simulación de terminal defensiva en vivo</h2>
+    <h2>Formación en seguridad y redes</h2>
   </header>
 
-  <div class="cyber__terminal" role="status" aria-live="polite">
-    @for (line of renderedLog(); track line) {
-    <p>{{ line }}</p>
+  <ul class="cyber__cards">
+    @for (credential of credentials; track credential.title) {
+    <li>
+      <a class="cyber__card" [href]="credential.href" target="_blank" rel="noopener noreferrer">
+        <span class="cyber__card-media">
+          <img [ngSrc]="credential.image" alt="" fill sizes="(max-width: 700px) 100vw, 25vw" />
+        </span>
+        <span class="cyber__card-title">{{ credential.title }}</span>
+        <span class="cyber__card-meta">{{ credential.institution }}</span>
+        <span class="sr-only">(abre el certificado en otra pestaña)</span>
+      </a>
+    </li>
     }
-    <span class="cyber__cursor"></span>
-  </div>
-
-  <p class="cyber__status">Estado: {{ status() }}</p>
+  </ul>
 </div>

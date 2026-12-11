@@ -1,3 +1,4 @@
+/* Variante con vidrio esmerilado sobre la base global de .content-block. */
 .content-block {
   border: 1px solid rgba(0, 212, 255, 0.28);
   border-radius: 1.25rem;
@@ -8,26 +9,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 18px 52px rgba(1, 8, 17, 0.42),
     0 0 0 1px rgba(0, 212, 255, 0.08);
-}
-
-.content-block__header {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.content-block__header p {
-  margin: 0;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--neon-blue);
-  font-size: 0.72rem;
-}
-
-.content-block__header h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.2vw, 2.2rem);
 }
 
 .experience-grid {

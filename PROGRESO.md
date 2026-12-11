@@ -143,3 +143,18 @@ Pediste que el video del inicio **no** esté en bucle y que, como en Core Dental
 
 **Pendiente / a decidir**
 - `public/sequences` pesa unos 61 MB en total (unos 1 700 archivos) y se sube a git porque Cloudflare Pages construye desde el repositorio. Cada visitante solo baja las secuencias de su formato (horizontal o vertical) y a medida que se acerca a cada sección.
+
+## Paso 5 · Zona Ciberseguridad
+
+**Hecho**
+- Arriba va la secuencia `ciberseguridad` (300 vh) con los tres textos, uno a la vez con fundido: "Protección de redes y equipos" (0–30 %), "Detecto, analizo y bloqueo lo que no debe entrar" (30–65 %), "Cada capa de seguridad cuenta" (65–100 %). Verificado: a 47 % se ve el segundo texto y el anillo del punto "Zona Ciberseguridad" está activo.
+- Debajo, tarjetas con los certificados que ya existen en `public/shared/fotos/diplomas`: Diplomado en Seguridad Informática (ITLA), Fundamentos de Ciberseguridad (MACROSeguridad-MASEG · INFOTEP), CCNA 1 y CCNP (Cisco). Cada una abre su certificado en otra pestaña. No se agregó ninguna certificación nueva.
+- La sección ocupa todo el ancho (`.section-full`) para que el video sea a pantalla completa.
+
+**Cambio pedido: se eliminó la simulación de terminal.** El paso decía agrandarla y escribirla al entrar en pantalla; lo hice, pero luego pediste quitarla, así que la Zona Ciberseguridad quedó solo con el video y las tarjetas. **La terminal pequeña de la franja "Sobre mí" del inicio sigue ahí**: dime si también la quito.
+
+**Errores encontrados y corregidos**
+- `ScrollSequenceComponent`: si la secuencia se crea con la página ya pasada de su inicio (pasa con las secciones `@defer` al saltar con el menú), ScrollTrigger llamaba a `onUpdate` antes de que existiera la variable `tween` → error y el video no avanzaba. Corregido.
+- `SmoothScrollService`: el `ScrollTrigger.refresh()` que disparan las secciones al cargar corta la animación de Lenis, así que `onComplete` no siempre llega. Ahora se comprueba con un temporizador al terminar y se reintenta hasta 4 veces. Verificado: desde arriba, clic en "Zona Ciberseguridad" deja la sección a 79 px.
+- `NgOptimizedImage` no admite `sizes` en px (error NG02952): cambiado a `25vw`.
+- Los estilos `.content-block` estaban copiados en 5 componentes: ahora están una sola vez en `styles.css` (Experiencia conserva su variante con desenfoque).

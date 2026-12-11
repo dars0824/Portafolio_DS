@@ -133,10 +133,13 @@ export class ScrollSequenceComponent {
     // Scroll → avance con scrub suave (Lenis alimenta a ScrollTrigger).
     const sectionId = this.host.nativeElement.closest('section[id]')?.id ?? '';
     const state = { p: 0 };
-    const tween = gsap.to(state, {
+    // `let` y no `const`: si la sección se crea ya pasada (llega tarde por @defer), ScrollTrigger
+    // llama a onUpdate dentro del propio gsap.to, antes de que exista `tween`.
+    let tween: gsap.core.Tween | undefined;
+    tween = gsap.to(state, {
       p: 1,
       ease: 'none',
-      onUpdate: () => this.applyProgress(state.p, sectionId, tween.scrollTrigger?.isActive ?? false),
+      onUpdate: () => this.applyProgress(state.p, sectionId, tween?.scrollTrigger?.isActive ?? false),
       scrollTrigger: {
         trigger: track,
         start: 'top top',
@@ -152,8 +155,8 @@ export class ScrollSequenceComponent {
       nearObserver.disconnect();
       viewObserver.disconnect();
       resizeObserver.disconnect();
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
       this.playerCleanup?.();
     });
 

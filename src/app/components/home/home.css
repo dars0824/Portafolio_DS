@@ -143,6 +143,17 @@
   padding-block: 2.2rem;
 }
 
+/* Secciones con video a todo el ancho (su contenido se centra por dentro). */
+.section-full {
+  display: block;
+  padding-bottom: 2.2rem;
+}
+
+.section-full .section-slot__placeholder {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 2.2rem auto 0;
+}
+
 .section-slot__placeholder {
   border-radius: 1rem;
   border: 1px dashed rgba(0, 212, 255, 0.45);
