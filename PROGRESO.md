@@ -208,3 +208,17 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
   - 375×812: botón y panel.
 - **Ajuste pedido:** la barra de avance del video ya no es un círculo. Es un borde con la misma forma de cuadrado redondeado que el ícono (`<rect rx>` con `pathLength="100"`). Empieza arriba y avanza en el sentido del reloj. El punto de sección activa se movió un poco a la derecha para no quedar encima del borde. Verificado: al 60 % de la Zona Ciberseguridad el borde cubre la parte de arriba, el lado derecho y parte de abajo del ícono.
 - **Ajuste pedido (celular):** el marco del botón de menú no coincidía con el botón: tenía esquinas más redondas y quedaba 2 px más angosto, porque el ancho no contaba el borde. Ahora las esquinas son concéntricas en celular y en escritorio (`radio del marco = 30 % del ícono + relleno`) y el ancho incluye el borde. Verificado a 375×812: marco de 53 px con el botón de 42 px centrado y la misma curva.
+
+## Optimización y limpieza del código (pedido aparte)
+
+**Hecho**
+- Se quitó `standalone: true` del último componente que lo tenía (`FooterComponent`). El año del pie ya no usa un `signal` y un `computed` sin motivo: es una constante.
+- `SmoothScrollService`: se quitó el parámetro `offset`, que siempre valía 0 desde que no hay barra superior.
+- Se borraron estilos que ya no se usan (`.project-card__media`). Revisé todas las clases de CSS contra las plantillas: solo quedan `lenis-*`, que pone Lenis.
+- Experiencia: la foto usa `NgOptimizedImage` (`fill` con `sizes`); el parallax sigue funcionando.
+- Se desinstaló `@angular/forms` (no se usaba). `three` se mantiene porque CLAUDE.md lo fija como dependencia, aunque hoy ninguna sección lo importa.
+- Antes, en esta misma reestructura: estilos `.content-block` unificados, scroll de Educación con ScrollTrigger, `showAll` como signal, directivas y servicios viejos borrados (intro, scroll-spy, menú, rail).
+
+**No se tocó (anotado)**
+- `angular.json` copia `src/app/shared/fotos` a `shared/fotos`, la misma carpeta que `public/shared/fotos`: hay fotos y diplomas duplicados (incluido el CV). No se borró nada porque las dos carpetas se despliegan y la regla pide preguntarte. Si quieres, se deja una sola.
+- Imágenes que siguen con `<img>` normal: el logo de la empresa en Experiencia y la insignia y las vistas previas de los certificados en Educación. Tienen tamaño fijo por CSS y `object-fit: contain`. Pasarlas a `NgOptimizedImage` pide medidas exactas de cada archivo; queda como mejora.
