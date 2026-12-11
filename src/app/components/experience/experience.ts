@@ -51,7 +51,7 @@ export class ExperienceComponent {
       role: 'Técnico de soporte informático',
       company: 'RAMVAR Computadoras SRL',
       companyWebsite: 'https://www.ramvar.com/',
-      companyLogo: '/shared/fotos/logo-ramvar.png',
+      companyLogo: '/img/logo-ramvar.webp',
       period: 'Septiembre 2026 - Presente',
       location: 'Av. Núñez de Càceres, Santo Domingo, República Dominicana (Presencial)',
       impact:
@@ -67,7 +67,7 @@ export class ExperienceComponent {
         'Soporte remoto',
         'Soporte a domicilio'
       ],
-      imageSrc: '/shared/fotos/logo-ramvar.png'
+      imageSrc: '/img/logo-ramvar.webp'
     },
     {
       role: 'Auxiliar de sistemas',
@@ -108,7 +108,7 @@ export class ExperienceComponent {
         'Conflict Resolution',
         'IP Cameras'
       ],
-      imageSrc: '/shared/fotos/Serenade.jpg'
+      imageSrc: '/img/serenade.webp'
     }
   ];
 

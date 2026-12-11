@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
 :root {
   --bg-main: #0b0f19;
   --neon-blue: #00d4ff;
@@ -13,12 +11,13 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Vidrio (estilo Liquid Glass): reflejo arriba a la izquierda, tinte oscuro para el contraste del
-     texto, desenfoque con saturación y un borde de luz. */
+     texto y un borde de luz. El desenfoque real (--glass-blur) solo lo usan los elementos fijos y
+     pequeños (menú lateral, botón Subir): en bloques grandes hacía que el scroll diera tirones. */
   --glass-fill:
     radial-gradient(130% 80% at 0% 0%, rgba(255, 255, 255, 0.13), transparent 55%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 60%, rgba(0, 212, 255, 0.05));
-  --glass-tint: rgba(12, 18, 31, 0.46);
-  --glass-tint-soft: rgba(12, 18, 31, 0.34);
+  --glass-tint: rgba(12, 18, 31, 0.6);
+  --glass-tint-soft: rgba(12, 18, 31, 0.48);
   --glass-tint-strong: rgba(6, 10, 18, 0.72);
   --glass-edge: rgba(214, 240, 255, 0.17);
   --glass-blur: blur(22px) saturate(180%);
@@ -98,8 +97,6 @@ button {
   border-radius: 1.2rem;
   padding: clamp(1rem, 2vw, 1.5rem);
   background: var(--glass-fill), var(--glass-tint);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
 }
 

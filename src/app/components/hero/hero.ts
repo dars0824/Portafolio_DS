@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   afterNextRender,
   inject,
@@ -31,6 +32,8 @@ export class HeroComponent {
   private readonly smoothScroll = inject(SmoothScrollService);
   private readonly introRef = viewChild<ElementRef<HTMLElement>>('intro');
   private readonly nameRef = viewChild<ElementRef<HTMLElement>>('name');
+  private readonly sequence = viewChild(ScrollSequenceComponent);
+  private lastVisible = -1;
 
   protected readonly desktop = SEQUENCES.hero;
   protected readonly mobile = SEQUENCES['hero-movil'];
@@ -42,7 +45,14 @@ export class HeroComponent {
   ];
 
   constructor() {
-    afterNextRender(() => this.animateName());
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      this.animateName();
+      // Suscripción desde código y no `(progress)` en la plantilla: un listener de plantilla marca
+      // la vista para revisión y haría correr la detección de cambios en cada cuadro del scroll.
+      const subscription = this.sequence()?.progress.subscribe((value) => this.onProgress(value));
+      destroyRef.onDestroy(() => subscription?.unsubscribe());
+    });
   }
 
   protected scrollToSection(sectionId: string): void {
@@ -50,12 +60,14 @@ export class HeroComponent {
   }
 
   /** Se llama fuera de la zona de Angular en cada cuadro: solo escribe estilos en el DOM. */
-  protected onProgress(progress: number): void {
+  private onProgress(progress: number): void {
     const intro = this.introRef()?.nativeElement;
-    if (!intro) {
+    const visible = Math.max(0, 1 - progress / INTRO_FADE_END);
+    // Pasado el tramo de salida (o sin cambios) no hay nada que reescribir.
+    if (!intro || visible === this.lastVisible) {
       return;
     }
-    const visible = Math.max(0, 1 - progress / INTRO_FADE_END);
+    this.lastVisible = visible;
     intro.style.opacity = visible.toFixed(3);
     intro.style.transform = `translate3d(0, ${(-(1 - visible) * 40).toFixed(1)}px, 0)`;
     // Oculto, el texto no debe recibir foco ni clics.

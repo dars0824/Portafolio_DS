@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
 
+import { HomeComponent } from './components/home/home';
+
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./components/home/home').then((module) => module.HomeComponent)
+    // Sin carga diferida: es la única página y su texto es el LCP.
+    component: HomeComponent
   },
   {
     path: '**',

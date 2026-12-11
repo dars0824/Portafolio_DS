@@ -249,3 +249,29 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
 - **Causa:** en pantallas de escritorio con poca altura (por ejemplo 1390×720), el texto final de la secuencia del inicio ("Soporte técnico, redes y ciberseguridad") quedaba encima de los botones. Es invisible al principio (opacidad 0), pero recibía los clics.
 - **Arreglo:** la capa de textos de `ScrollSequenceComponent` lleva `pointer-events: none`, porque es solo lectura. Esto vale para las tres secuencias.
 - **Verificado a 1390×720:** el clic llega a los dos botones y "Abrir contacto" deja la sección Contacto arriba, con el menú marcándola.
+
+## Paso 8 (parte 1): auditoría de scroll y optimización de carga
+
+**Pedido:** el scroll daba tirones en Educación, Habilidades y las secciones con mucha información; rediseñar la barra de progreso de Educación; reducir el Liquid Glass si hacía falta.
+
+**Cómo se midió:** Chrome sin interfaz con la CPU 4× más lenta, bajando con la rueda de Habilidades a Contacto. Se midió cada cuadro y se probó quitando un efecto a la vez (desenfoque, sombras, transiciones, fondo fijo, máscaras). Scripts en el scratchpad (`ablate.mjs`, `scrollaudit.mjs`), fuera del repo.
+
+**Causas encontradas y arreglos:**
+1. **Aparición de tarjetas** (`RevealDirective`): GSAP escribía `transform` en cada cuadro sobre tarjetas que tienen `transition: transform` para el hover, así que las dos animaciones peleaban. Ahora usa la Web Animations API sobre `opacity` y `translate`: la ejecuta el compositor, sin JavaScript por cuadro.
+2. **Terminal de "Sobre mí"**: escribía letra por letra para siempre, aunque no se viera, con un ciclo de detección de cambios por letra. Ahora solo escribe mientras está en pantalla (IntersectionObserver).
+3. **Inicio**: `(progress)` en la plantilla del hero marcaba la vista en cada cuadro del scroll. Ahora se suscribe desde código y no reescribe estilos si no cambian. Los textos de las secuencias tampoco se reescriben fuera de su tramo.
+4. **Liquid Glass reducido**: el desenfoque real (`backdrop-filter`) se quitó de los bloques grandes (tarjetas, secciones, terminal, créditos). Solo lo mantienen el menú lateral y el botón Subir. Para mantener el contraste el tinte pasa a .6 y .48. El reflejo y el borde de luz se mantienen. También se quitó el `blur(18px)` del degradado de "Ver todo" en Educación.
+5. **Fondo**: las dos auroras eran `filter: blur(80px)` animadas sin fin con `mix-blend-mode`. Ahora son degradados radiales fijos, con el mismo brillo y sin repintar.
+6. **Imágenes**: las vistas previas de certificados (PNG de 170–800 KB, hasta 1587 px) ahora son WebP de hasta 1200 px en `public/img/diplomas` (46–92 KB). La insignia de MACROSeguridad bajó de 599 KB a 2 KB, Serenade.jpg pasó a `img/serenade.webp` (113 KB) y el logo de RAMVAR a WebP (22 KB). Los enlaces siguen abriendo los originales de `public/shared`; no se borró nada.
+
+**Resultado (CPU 4×, Habilidades → Contacto):** de 32 a 42 cuadros por segundo; cuadros lentos (>20 ms) de 59 % a 31 %; tiempo de layout de 127 a 37 ms; temporizadores de 132 a 21 ms.
+
+**Barra de progreso de Educación (rediseño):** un riel tenue con un relleno degradado cian→menta, más una cápsula brillante que sigue la "línea de lectura" (55 % de la pantalla). Cada formación tiene un punto hueco que se enciende al pasar la línea y se apaga al volver. Solo se animan `transform` (scaleY y translateY); antes se animaba una variable CSS que obligaba a recalcular estilos en cada cuadro. Con reduced-motion el riel sale lleno y la cápsula no aparece.
+
+**Carga inicial:**
+- Pósteres de las secuencias en WebP.
+- Retrato `personal.webp` (11.6 KB en vez de 900 KB).
+- Fuentes de Google por `<link>`, que Angular incrusta en el HTML.
+- Ruta de inicio sin carga diferida.
+- `robots.txt` y `sitemap.xml`.
+- Los cuadros de los videos empiezan a bajar 1.5 s después del evento `load`, o al primer gesto del visitante; mientras tanto se ve el póster.

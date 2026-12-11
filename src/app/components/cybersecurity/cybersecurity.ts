@@ -40,7 +40,7 @@ export class CybersecurityComponent {
     {
       title: 'Fundamentos de Ciberseguridad',
       institution: 'MACROSeguridad-MASEG · INFOTEP',
-      image: DIPLOMA_FILES.fundamentosCiberseguridadCert,
+      image: DIPLOMA_FILES.previewFundamentosCiberseguridad,
       href: DIPLOMA_FILES.fundamentosCiberseguridadCert
     },
     {

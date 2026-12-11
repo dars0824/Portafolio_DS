@@ -177,17 +177,48 @@ export class ScrollSequenceComponent {
     this.measure();
     player.setProgress(this.progressValue);
 
-    // Sin competir con la carga de la página: espera a que el hilo principal esté libre.
-    const idle = typeof window.requestIdleCallback === 'function';
-    const handle = idle
-      ? window.requestIdleCallback(() => player.start(), { timeout: 1500 })
-      : window.setTimeout(() => player.start(), 200);
+    // Sin competir con la carga de la página: los cuadros empiezan a bajar 1.5 s después del evento
+    // `load` y con el hilo principal libre (mientras, se ve el póster). Si el visitante interactúa
+    // antes (rueda, toque, teclado o scroll), empiezan en ese momento.
+    let idleHandle: number | undefined;
+    let started = false;
+    const start = (): void => {
+      if (started) {
+        return;
+      }
+      started = true;
+      unlisten();
+      player.start();
+    };
+    let delayHandle: number | undefined;
+    const onLoad = (): void => {
+      delayHandle = window.setTimeout(() => {
+        idleHandle =
+          typeof window.requestIdleCallback === 'function'
+            ? window.requestIdleCallback(start, { timeout: 1500 })
+            : window.setTimeout(start, 200);
+      }, 1500);
+    };
+    const triggers = ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const unlisten = (): void => {
+      window.removeEventListener('load', onLoad);
+      triggers.forEach((type) => window.removeEventListener(type, start));
+    };
+    triggers.forEach((type) => window.addEventListener(type, start, { passive: true }));
+    if (document.readyState === 'complete') {
+      onLoad();
+    } else {
+      window.addEventListener('load', onLoad, { once: true });
+    }
 
     this.playerCleanup = () => {
-      if (idle) {
-        window.cancelIdleCallback(handle);
-      } else {
-        window.clearTimeout(handle);
+      unlisten();
+      window.clearTimeout(delayHandle);
+      if (idleHandle !== undefined) {
+        if (typeof window.cancelIdleCallback === 'function') {
+          window.cancelIdleCallback(idleHandle);
+        }
+        window.clearTimeout(idleHandle);
       }
       player.destroy();
     };
@@ -220,7 +251,12 @@ export class ScrollSequenceComponent {
       const fadeIn = caption.from === 0 ? 1 : (progress - caption.from) / CAPTION_FADE;
       const fadeOut = caption.to === 1 ? 1 : (caption.to - progress) / CAPTION_FADE;
       const opacity = Math.max(0, Math.min(1, fadeIn, fadeOut));
-      element.style.opacity = opacity.toFixed(3);
+      const value = opacity.toFixed(3);
+      // Fuera de su tramo el texto queda en 0: no se reescribe en cada cuadro.
+      if (element.style.opacity === value) {
+        return;
+      }
+      element.style.opacity = value;
       element.style.transform = `translate3d(0, ${((1 - opacity) * 12).toFixed(1)}px, 0)`;
       element.toggleAttribute('aria-hidden', opacity < 0.5);
     });

@@ -4,10 +4,16 @@
     <h2>Formación y certificaciones</h2>
   </header>
 
+  <div class="timeline__body">
+  <div #rail class="timeline__rail" aria-hidden="true">
+    <span class="timeline__fill"></span>
+    <span class="timeline__head"></span>
+  </div>
+
   <ol #timelineList class="timeline__list" appReveal>
     @for (entry of timelineToShow(); track entry.program) {
     <li class="timeline__item">
-      <span class="timeline__dot"></span>
+      <span class="timeline__dot" aria-hidden="true"></span>
       <article>
         <p class="timeline__period">{{ entry.period }}</p>
         <h3>{{ entry.program }}</h3>
@@ -58,6 +64,7 @@
     </li>
     }
   </ol>
+  </div>
 
   <div class="timeline__footer">
     @if (!showAll() && timeline.length > 5) {

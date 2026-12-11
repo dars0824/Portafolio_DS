@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Injector,
   NgZone,
   afterNextRender,
   computed,
@@ -10,7 +11,7 @@ import {
   signal,
   viewChild
 } from '@angular/core';
-import { gsap, prefersReducedMotion } from '../../core/gsap';
+import { ScrollTrigger, gsap, prefersReducedMotion } from '../../core/gsap';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { DIPLOMA_FILES, type DiplomaPhoto } from '../../shared/photo-assets';
 
@@ -27,6 +28,9 @@ interface EducationEntry {
   credentials?: DiplomaPhoto[];
 }
 
+/** Línea de lectura: la cápsula del riel va a esta altura de la pantalla (55 % desde arriba). */
+const READING_LINE = 'top 55%';
+
 @Component({
   selector: 'app-education',
   imports: [RevealDirective],
@@ -36,8 +40,11 @@ interface EducationEntry {
 })
 export class EducationComponent {
   private readonly timelineList = viewChild<ElementRef<HTMLOListElement>>('timelineList');
+  private readonly rail = viewChild<ElementRef<HTMLElement>>('rail');
   private readonly zone = inject(NgZone);
-  private progressTween?: gsap.core.Tween;
+  private readonly injector = inject(Injector);
+  private progress?: gsap.core.Timeline;
+  private dotTriggers: ScrollTrigger[] = [];
 
   protected readonly showAll = signal(false);
   protected readonly timelineToShow = computed(() =>
@@ -45,12 +52,21 @@ export class EducationComponent {
   );
 
   constructor() {
-    afterNextRender(() => this.initializeProgress());
-    inject(DestroyRef).onDestroy(() => this.progressTween?.kill());
+    afterNextRender(() => {
+      this.initializeProgress();
+      this.bindDots();
+    });
+    inject(DestroyRef).onDestroy(() => {
+      this.progress?.scrollTrigger?.kill();
+      this.progress?.kill();
+      this.dotTriggers.forEach((trigger) => trigger.kill());
+    });
   }
 
   protected toggleShowAll(): void {
     this.showAll.update((value) => !value);
+    // Cambian los elementos de la lista: se vuelven a enlazar sus puntos tras el render.
+    afterNextRender(() => this.bindDots(), { injector: this.injector });
   }
 
   protected readonly timeline: EducationEntry[] = [
@@ -261,7 +277,8 @@ export class EducationComponent {
       },
       credentials: [
         {
-          src: DIPLOMA_FILES.fundamentosCiberseguridadCert,
+          src: DIPLOMA_FILES.previewFundamentosCiberseguridad,
+          href: DIPLOMA_FILES.fundamentosCiberseguridadCert,
           alt: 'Certificado Fundamentos de Ciberseguridad - MACROSeguridad',
           type: 'image'
         }
@@ -269,27 +286,64 @@ export class EducationComponent {
     }
   ];
 
-  /** La línea de la línea de tiempo se llena con el scroll (de "top 24%" a "bottom 74%"). */
+  /**
+   * El riel se llena hasta la línea de lectura (55 % de la pantalla) y la cápsula la sigue: empieza
+   * cuando el inicio de la lista llega a esa línea y termina cuando llega su final.
+   */
   private initializeProgress(): void {
+    const list = this.timelineList()?.nativeElement;
+    const rail = this.rail()?.nativeElement;
+    const fill = rail?.querySelector<HTMLElement>('.timeline__fill');
+    const head = rail?.querySelector<HTMLElement>('.timeline__head');
+    if (!list || !rail || !fill || !head) {
+      return;
+    }
+
+    if (prefersReducedMotion()) {
+      gsap.set(fill, { scaleY: 1 });
+      return;
+    }
+
+    this.zone.runOutsideAngular(() => {
+      this.progress = gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: list,
+            start: READING_LINE,
+            end: 'bottom 55%', // el final de la lista en la misma línea
+            scrub: 0.3,
+            invalidateOnRefresh: true
+          }
+        })
+        .fromTo(fill, { scaleY: 0 }, { scaleY: 1 }, 0)
+        .fromTo(head, { y: 0 }, { y: () => rail.offsetHeight }, 0);
+    });
+  }
+
+  /** Cada punto se enciende cuando la línea de lectura lo pasa (y se apaga al volver). */
+  private bindDots(): void {
+    this.dotTriggers.forEach((trigger) => trigger.kill());
+    this.dotTriggers = [];
     const list = this.timelineList()?.nativeElement;
     if (!list) {
       return;
     }
 
+    const items = Array.from(list.querySelectorAll<HTMLElement>('.timeline__item'));
     if (prefersReducedMotion()) {
-      list.style.setProperty('--timeline-progress', '1');
+      items.forEach((item) => item.classList.add('is-reached'));
       return;
     }
 
     this.zone.runOutsideAngular(() => {
-      this.progressTween = gsap.fromTo(
-        list,
-        { '--timeline-progress': 0 },
-        {
-          '--timeline-progress': 1,
-          ease: 'none',
-          scrollTrigger: { trigger: list, start: 'top 24%', end: 'bottom 74%', scrub: true }
-        }
+      this.dotTriggers = items.map((item) =>
+        ScrollTrigger.create({
+          trigger: item.querySelector('.timeline__dot') ?? item,
+          start: READING_LINE,
+          onEnter: () => item.classList.add('is-reached'),
+          onLeaveBack: () => item.classList.remove('is-reached')
+        })
       );
     });
   }

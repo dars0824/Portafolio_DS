@@ -2,10 +2,12 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnDestroy,
   computed,
   inject,
-  signal
+  signal,
+  viewChild
 } from '@angular/core';
 
 import { prefersReducedMotion } from '../../core/gsap';
@@ -48,8 +50,11 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   protected readonly lineIndex = signal(0);
   protected readonly activeLine = computed(() => this.terminalLines[this.lineIndex()] ?? '');
 
+  private readonly terminal = viewChild<ElementRef<HTMLElement>>('terminal');
   private timeoutId?: number;
   private deleting = false;
+  private visible = false;
+  private visibilityObserver?: IntersectionObserver;
 
   ngAfterViewInit(): void {
     this.sectionState.observe();
@@ -58,18 +63,34 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       this.typedCommand.set(this.terminalLines[0]);
       return;
     }
-    this.schedule(220);
+
+    // Cada letra es un ciclo de detección de cambios: solo se escribe mientras la terminal se ve.
+    const terminal = this.terminal()?.nativeElement;
+    if (!terminal) {
+      return;
+    }
+    this.visibilityObserver = new IntersectionObserver(([entry]) => {
+      this.visible = entry.isIntersecting;
+      if (this.visible && this.timeoutId === undefined) {
+        this.schedule(220);
+      }
+    });
+    this.visibilityObserver.observe(terminal);
   }
 
   ngOnDestroy(): void {
     this.sectionState.disconnect();
-    if (this.timeoutId) {
-      window.clearTimeout(this.timeoutId);
-    }
+    this.visibilityObserver?.disconnect();
+    window.clearTimeout(this.timeoutId);
   }
 
   private schedule(delayMs: number): void {
-    this.timeoutId = window.setTimeout(() => this.tickTyping(), delayMs);
+    this.timeoutId = window.setTimeout(() => {
+      this.timeoutId = undefined;
+      if (this.visible) {
+        this.tickTyping();
+      }
+    }, delayMs);
   }
 
   private tickTyping(): void {

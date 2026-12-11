@@ -14,8 +14,6 @@
   border: 1px solid var(--glass-edge);
   transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease, background 260ms ease;
   background: var(--glass-fill), var(--glass-tint-soft);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
 }
 

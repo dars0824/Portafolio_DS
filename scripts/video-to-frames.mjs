@@ -5,7 +5,7 @@
 //
 // Por cada secuencia genera en public/sequences/<nombre>/:
 //   0001.webp … NNNN.webp            cuadros a resolución nativa (no se agrandan)
-//   poster-first.jpg / poster-last.jpg
+//   poster-first.webp / poster-last.webp
 //   manifest.json                    { frames, fps, quality, width, height, bytes }
 // y actualiza src/app/shared/sequences.generated.ts (lo que leen los componentes).
 // Si una secuencia pasa de 12 MB se rehace a 18 fps y luego a calidad 72 y 64.
@@ -69,8 +69,8 @@ for (const job of JOBS) {
     res = await extract(input, out, fps, quality);
   }
 
-  run(['-i', input, '-vf', 'select=eq(n\\,0)', '-frames:v', '1', '-q:v', '4', path.join(out, 'poster-first.jpg')]);
-  run(['-sseof', '-0.1', '-i', input, '-update', '1', '-frames:v', '1', '-q:v', '4', path.join(out, 'poster-last.jpg')]);
+  run(['-i', input, '-vf', 'select=eq(n\\,0)', '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', path.join(out, 'poster-first.webp')]);
+  run(['-sseof', '-0.1', '-i', input, '-update', '1', '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', path.join(out, 'poster-last.webp')]);
 
   const probe = spawnSync(ffmpeg, ['-hide_banner', '-i', input], { encoding: 'utf8' }).stderr;
   const [, width, height] = probe.match(/, (\d{3,4})x(\d{3,4})/) ?? [];
@@ -93,8 +93,8 @@ for (const job of JOBS) {
     frames: m.frames,
     width: m.width,
     height: m.height,
-    posterFirst: `/sequences/${job.name}/poster-first.jpg`,
-    posterLast: `/sequences/${job.name}/poster-last.jpg`
+    posterFirst: `/sequences/${job.name}/poster-first.webp`,
+    posterLast: `/sequences/${job.name}/poster-last.webp`
   };
 }
 

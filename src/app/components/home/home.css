@@ -91,8 +91,6 @@
   font-family: var(--font-mono);
   font-size: 0.84rem;
   background: var(--glass-fill), var(--glass-tint-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
 }
 
@@ -135,7 +133,7 @@
   height: 100%;
   border-radius: 1rem;
   border: 1px solid rgba(230, 241, 255, 0.12);
-  background-image: url('../../shared/fotos/personal.png');
+  background-image: url('./personal.webp');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -168,8 +166,6 @@
   letter-spacing: 0.07em;
   font-family: var(--font-mono);
   background: var(--glass-fill), var(--glass-tint-soft);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
 }
 
 @keyframes blink-cursor {

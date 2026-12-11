@@ -24,8 +24,6 @@
   text-decoration: none;
   transition: border-color 220ms ease, transform 220ms ease;
   background: var(--glass-fill), var(--glass-tint-soft);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
 }
 
