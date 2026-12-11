@@ -11,6 +11,26 @@
   --font-display: 'Sora', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  /* Vidrio (estilo Liquid Glass): reflejo arriba a la izquierda, tinte oscuro para el contraste del
+     texto, desenfoque con saturación y un borde de luz. */
+  --glass-fill:
+    radial-gradient(130% 80% at 0% 0%, rgba(255, 255, 255, 0.13), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 60%, rgba(0, 212, 255, 0.05));
+  --glass-tint: rgba(12, 18, 31, 0.46);
+  --glass-tint-soft: rgba(12, 18, 31, 0.34);
+  --glass-tint-strong: rgba(6, 10, 18, 0.72);
+  --glass-edge: rgba(214, 240, 255, 0.17);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 32px rgba(0, 0, 0, 0.32);
+  --glass-shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 40px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(0, 212, 255, 0.14);
 }
 
 * {
@@ -74,10 +94,13 @@ button {
 
 /* Tarjeta de sección compartida por Habilidades, Educación, Experiencia, Proyectos, Contacto y Ciberseguridad. */
 .content-block {
-  border: 1px solid rgba(0, 212, 255, 0.26);
+  border: 1px solid var(--glass-edge);
   border-radius: 1.2rem;
   padding: clamp(1rem, 2vw, 1.5rem);
-  background: linear-gradient(135deg, rgba(9, 16, 28, 0.84), rgba(8, 13, 23, 0.66));
+  background: var(--glass-fill), var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .content-block__header p {
@@ -93,4 +116,22 @@ button {
   margin: 0.45rem 0 0;
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.2vw, 2.2rem);
+}
+
+/* Sin soporte de desenfoque o si el sistema pide menos transparencia: superficies casi opacas. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-tint: rgba(12, 18, 31, 0.92);
+    --glass-tint-soft: rgba(12, 18, 31, 0.9);
+    --glass-tint-strong: rgba(6, 10, 18, 0.95);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tint: rgba(12, 18, 31, 0.95);
+    --glass-tint-soft: rgba(12, 18, 31, 0.94);
+    --glass-tint-strong: rgba(6, 10, 18, 0.97);
+    --glass-blur: none;
+  }
 }

@@ -10,11 +10,14 @@
 
 .footer-tech__inner {
   border-radius: 1rem;
-  border: 1px solid rgba(0, 212, 255, 0.24);
-  background: rgba(8, 12, 19, 0.76);
+  border: 1px solid var(--glass-edge);
   padding: 1rem;
   display: grid;
   gap: 0.7rem;
+  background: var(--glass-fill), var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .footer-tech__inner p,

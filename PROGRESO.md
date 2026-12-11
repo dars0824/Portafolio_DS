@@ -222,3 +222,23 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
 **No se tocó (anotado)**
 - `angular.json` copia `src/app/shared/fotos` a `shared/fotos`, la misma carpeta que `public/shared/fotos`: hay fotos y diplomas duplicados (incluido el CV). No se borró nada porque las dos carpetas se despliegan y la regla pide preguntarte. Si quieres, se deja una sola.
 - Imágenes que siguen con `<img>` normal: el logo de la empresa en Experiencia y la insignia y las vistas previas de los certificados en Educación. Tienen tamaño fijo por CSS y `object-fit: contain`. Pasarlas a `NgOptimizedImage` pide medidas exactas de cada archivo; queda como mejora.
+
+## Pedido aparte · Transparencias tipo Liquid Glass
+
+**Hecho**
+- Nuevos tokens globales en `styles.css`:
+  - `--glass-fill`: reflejo radial arriba a la izquierda y degradado blanco tenue.
+  - `--glass-tint`, `-soft` y `-strong`: tinte oscuro para mantener el contraste del texto.
+  - `--glass-edge`: borde de luz.
+  - `--glass-blur`: `blur(22px) saturate(180%)`.
+  - `--glass-shadow` y `-lift`: luz interior arriba, sombra suave y brillo cian al pasar el mouse.
+- Se aplicaron a:
+  - los bloques de sección (`.content-block`);
+  - las tarjetas de Habilidades, Educación (certificados), Experiencia, Proyectos, Contacto y Zona Ciberseguridad;
+  - los botones del inicio, "Ver CV", "Mostrar más" y "Subir";
+  - la terminal de "Sobre mí", el pie de página y los marcadores de carga;
+  - el menú lateral: barra, íconos, botón, globo con el nombre y panel abierto.
+- Los botones de acción conservan su tinte cian/menta debajo del vidrio.
+- Experiencia dejó de tener su propia variante de `.content-block`: ahora usa la global.
+- Si el navegador no soporta `backdrop-filter`, o el sistema pide menos transparencia (`prefers-reduced-transparency`), las superficies pasan a ser casi opacas y sin desenfoque.
+- Corregido de paso: la tarjeta de RAMVAR repartía el espacio sobrante entre sus filas cuando era más alta que su vecina (`align-content: start`).

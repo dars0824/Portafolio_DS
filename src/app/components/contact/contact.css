@@ -10,17 +10,20 @@
   gap: 0.34rem;
   text-decoration: none;
   color: var(--text-main);
-  border: 1px solid rgba(0, 255, 198, 0.24);
+  border: 1px solid var(--glass-edge);
   border-radius: 0.82rem;
   padding: 0.9rem;
-  background: rgba(8, 13, 22, 0.77);
   transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  background: var(--glass-fill), var(--glass-tint-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .contact-card:hover {
   transform: translateY(-4px);
   border-color: rgba(0, 212, 255, 0.66);
-  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--glass-shadow-lift);
 }
 
 .contact-card h3,
@@ -47,10 +50,13 @@
   text-decoration: none;
   padding: 0.6rem 0.92rem;
   border-radius: 0.8rem;
-  border: 1px solid rgba(0, 212, 255, 0.38);
-  background: linear-gradient(120deg, rgba(0, 212, 255, 0.16), rgba(0, 255, 198, 0.12));
+  border: 1px solid var(--glass-edge);
   color: var(--text-main);
   transition: border-color 220ms ease, transform 220ms ease;
+  background: var(--glass-fill), linear-gradient(120deg, rgba(0, 212, 255, 0.24), rgba(0, 255, 198, 0.18));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .contact-cv:hover {

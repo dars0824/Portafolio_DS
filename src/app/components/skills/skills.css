@@ -10,16 +10,19 @@
   gap: 0.58rem;
   padding: 0.85rem;
   border-radius: 0.85rem;
-  border: 1px solid rgba(0, 255, 198, 0.2);
-  background: rgba(8, 13, 22, 0.78);
+  border: 1px solid var(--glass-edge);
   transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
   transform-style: preserve-3d;
+  background: var(--glass-fill), var(--glass-tint-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .skill-card:hover {
   transform: translateY(-5px) rotateX(6deg) rotateY(-5deg);
   border-color: rgba(0, 255, 198, 0.56);
-  box-shadow: 0 15px 26px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--glass-shadow-lift);
 }
 
 .skill-card__top {
