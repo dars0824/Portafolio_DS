@@ -54,3 +54,10 @@ Solo en `public/shared/fotos/diplomas` y sin uso: `CV Darwin Sosa.pdf` y los tre
 
 **Pendiente**
 - Nada de este paso.
+
+## Pedido aparte · Core Dental Artistic en Proyectos (11/12/2026)
+
+- `projects.ts` / `projects.html`: nueva tarjeta "Core Dental Artistic" con el enlace al sitio (https://coredentalartistic.sosadarwin677.workers.dev/es) marcado como **enlace temporal**, y un aviso de que el repositorio es privado porque el proyecto se hizo para el consultorio y su código no es público por privacidad de la empresa.
+- Tecnologías tomadas del `package.json` real de ese proyecto: Next.js, React, GSAP, Three.js, Lenis.
+- Decisión: el enlace de GitHub (`github.com/dars0824/Coredentalartistic`) **no se muestra como enlace**, porque al ser privado los visitantes verían un error 404. Queda solo la nota de repositorio privado. Si lo quieres visible, se agrega en `links`.
+- Las tarjetas ahora aceptan varios enlaces (`links`) y una nota (`note`). Se quitó `mediaGradient`, que no se usaba en la plantilla. El enlace de GitHub del portafolio apunta ahora al repo `Portafolio_DS`.

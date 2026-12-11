@@ -100,3 +100,9 @@
 .project-card__actions a:hover {
   border-color: rgba(0, 255, 198, 0.7);
 }
+
+.project-card__note {
+  font-size: 0.8rem;
+  border-left: 2px solid rgba(0, 212, 255, 0.45);
+  padding-left: 0.6rem;
+}
