@@ -58,6 +58,8 @@
 
 .seq__captions {
   position: relative;
+  /* Los textos son solo lectura: no deben tapar los botones del contenido de abajo. */
+  pointer-events: none;
   width: min(1180px, calc(100% - 2rem));
   margin: 0 auto;
   min-height: 8rem;

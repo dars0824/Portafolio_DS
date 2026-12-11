@@ -242,3 +242,10 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
 - Experiencia dejó de tener su propia variante de `.content-block`: ahora usa la global.
 - Si el navegador no soporta `backdrop-filter`, o el sistema pide menos transparencia (`prefers-reduced-transparency`), las superficies pasan a ser casi opacas y sin desenfoque.
 - Corregido de paso: la tarjeta de RAMVAR repartía el espacio sobrante entre sus filas cuando era más alta que su vecina (`align-content: start`).
+
+## Corrección · Botones del inicio que no respondían
+
+- Reportaste que "Ver experiencia" y "Abrir contacto" no funcionaban.
+- **Causa:** en pantallas de escritorio con poca altura (por ejemplo 1390×720), el texto final de la secuencia del inicio ("Soporte técnico, redes y ciberseguridad") quedaba encima de los botones. Es invisible al principio (opacidad 0), pero recibía los clics.
+- **Arreglo:** la capa de textos de `ScrollSequenceComponent` lleva `pointer-events: none`, porque es solo lectura. Esto vale para las tres secuencias.
+- **Verificado a 1390×720:** el clic llega a los dos botones y "Abrir contacto" deja la sección Contacto arriba, con el menú marcándola.
