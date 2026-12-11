@@ -22,7 +22,7 @@ export class ProjectsComponent {
     {
       title: 'Portafolio Profesional',
       description:
-        'Sitio personal enfocado en presentar experiencia en soporte TI, ciberseguridad y formacion tecnica.',
+        'Sitio personal enfocado en presentar experiencia en soporte TI, ciberseguridad y formación técnica.',
       technologies: ['Angular'],
       problemSolved: 'Centralizar perfil profesional y certificaciones en una sola experiencia web.',
       github: 'https://github.com/dars0824',
@@ -32,7 +32,7 @@ export class ProjectsComponent {
     // {
     //   title: 'Laboratorios de Ciberseguridad',
     //   description:
-    //     'Practicas tecnicas para fortalecer seguridad de redes, monitoreo y respuesta inicial ante incidentes.',
+    //     'Prácticas técnicas para fortalecer seguridad de redes, monitoreo y respuesta inicial ante incidentes.',
     //   technologies: ['Networking', 'Windows', 'CCTV Monitoring', 'Seguridad de redes'],
     //   problemSolved: 'Mejorar capacidad operativa para detectar y resolver eventos de seguridad.',
     //   demo: 'https://www.linkedin.com/in/darwin-sosa-santana-807b0333a',
@@ -41,11 +41,11 @@ export class ProjectsComponent {
     //     'linear-gradient(140deg, rgba(123, 97, 255, 0.36), rgba(0, 212, 255, 0.18), rgba(11, 15, 25, 0.7))'
     // },
     // {
-    //   title: 'Practicas de Soporte e Infraestructura',
+    //   title: 'Prácticas de Soporte e Infraestructura',
     //   description:
     //     'Evidencias de trabajo en mantenimiento preventivo, Microsoft 365, conectores RJ45/fibra y soporte onsite.',
-    //   technologies: ['Microsoft 365', 'RJ45', 'Fibra Optica', 'Mantenimiento Preventivo'],
-    //   problemSolved: 'Asegurar continuidad operativa en entorno hotelero con soporte tecnico integral.',
+    //   technologies: ['Microsoft 365', 'RJ45', 'Fibra Óptica', 'Mantenimiento Preventivo'],
+    //   problemSolved: 'Asegurar continuidad operativa en entorno hotelero con soporte técnico integral.',
     //   demo: 'https://www.linkedin.com/in/darwin-sosa-santana-807b0333a',
     //   github: 'https://github.com/dars0824',
     //   mediaGradient:

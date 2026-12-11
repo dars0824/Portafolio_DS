@@ -1,4 +1,14 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, computed, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  computed,
+  inject,
+  signal
+} from '@angular/core';
+
+import { SmoothScrollService } from '../../core/smooth-scroll.service';
 
 import { ContactComponent } from '../contact/contact';
 import { CybersecurityComponent } from '../cybersecurity/cybersecurity';
@@ -23,6 +33,8 @@ import { SkillsComponent } from '../skills/skills';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
+  private readonly smoothScroll = inject(SmoothScrollService);
+
   protected readonly terminalLines: string[] = [
     'Get-ADUser -Filter * -SearchBase "OU=Users"',
     'netsh interface ip show config',
@@ -47,10 +59,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
   protected scrollToSection(sectionId: string): void {
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    this.smoothScroll.scrollToSection(sectionId);
   }
 
   private schedule(delayMs: number): void {

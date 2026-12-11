@@ -12,27 +12,8 @@ import {
   signal
 } from '@angular/core';
 
+import { gsap } from '../../core/gsap';
 import { IntroSceneRuntime } from '../../models3D/intro-scene.model';
-
-interface ThreeGlobal {
-  Scene: new () => any;
-  PerspectiveCamera: new (fov: number, aspect: number, near: number, far: number) => any;
-  WebGLRenderer: new (params: Record<string, unknown>) => any;
-  BufferGeometry: new () => any;
-  Float32BufferAttribute: new (array: Float32Array, itemSize: number) => any;
-  PointsMaterial: new (params: Record<string, unknown>) => any;
-  Points: new (geometry: any, material: any) => any;
-}
-
-interface GsapTimeline {
-  call(callback: () => void, params?: unknown, position?: string): GsapTimeline;
-  to(target: unknown, vars: Record<string, unknown>, position?: string): GsapTimeline;
-}
-
-interface GsapGlobal {
-  set(target: unknown, vars: Record<string, unknown>): void;
-  timeline(vars: Record<string, unknown>): GsapTimeline;
-}
 
 @Component({
   selector: 'app-anprinci',
@@ -61,9 +42,14 @@ export class AnprinciComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.zone.runOutsideAngular(() => {
-      this.buildScene();
-      this.runAnimationLoop();
       this.playIntroTimeline();
+      void import('three').then((three) => {
+        if (this.completed) {
+          return;
+        }
+        this.buildScene(three);
+        this.runAnimationLoop();
+      }).catch(() => undefined);
 
       this.resizeListener = () => this.handleResize();
       window.addEventListener('resize', this.resizeListener, { passive: true });
@@ -86,11 +72,10 @@ export class AnprinciComponent implements AfterViewInit, OnDestroy {
     this.complete();
   }
 
-  private buildScene(): void {
-    const three = (window as Window & { THREE?: ThreeGlobal }).THREE;
+  private buildScene(three: typeof import('three')): void {
     const canvas = this.canvasRef?.nativeElement;
 
-    if (!three || !canvas) {
+    if (!canvas) {
       return;
     }
 
@@ -119,7 +104,7 @@ export class AnprinciComponent implements AfterViewInit, OnDestroy {
       positions[index * 3 + 2] = (Math.random() - 0.5) * spread;
     }
 
-    geometry.setAttribute('position', new three.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('position', new three.BufferAttribute(positions, 3));
 
     const material = new three.PointsMaterial({
       color: 0x00d4ff,
@@ -161,10 +146,9 @@ export class AnprinciComponent implements AfterViewInit, OnDestroy {
   }
 
   private playIntroTimeline(): void {
-    const gsap = (window as Window & { gsap?: GsapGlobal }).gsap;
-    const overlay = this.overlayRef?.nativeElement;
+        const overlay = this.overlayRef?.nativeElement;
 
-    if (!gsap || !overlay) {
+    if (!overlay) {
       this.fallbackIntro();
       return;
     }

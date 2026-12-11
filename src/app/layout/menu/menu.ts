@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 
 import { createSectionSpy } from '../../animations/section-spy';
+import { SmoothScrollService } from '../../core/smooth-scroll.service';
 import { PORTFOLIO_SECTIONS } from '../../shared/portfolio-sections';
 
 @Component({
@@ -22,6 +23,7 @@ import { PORTFOLIO_SECTIONS } from '../../shared/portfolio-sections';
 })
 export class MenuComponent implements AfterViewInit, OnDestroy {
   private readonly hostElement = inject(ElementRef<HTMLElement>);
+  private readonly smoothScroll = inject(SmoothScrollService);
 
   protected readonly sections = PORTFOLIO_SECTIONS;
   protected readonly activeSection = signal(PORTFOLIO_SECTIONS[0].id);
@@ -77,10 +79,7 @@ export class MenuComponent implements AfterViewInit, OnDestroy {
   protected scrollTo(sectionId: string, event?: Event): void {
     event?.preventDefault();
 
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    this.smoothScroll.scrollToSection(sectionId);
   }
 
   private observeSections(): void {

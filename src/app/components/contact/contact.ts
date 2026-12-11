@@ -34,7 +34,7 @@ export class ContactComponent {
       label: 'GitHub',
       value: 'github.com/dars0824',
       href: 'https://github.com/dars0824',
-      hint: 'Repositorios, practicas y proyectos.'
+      hint: 'Repositorios, prácticas y proyectos.'
     },
    /* {
       label: 'Aldaba',

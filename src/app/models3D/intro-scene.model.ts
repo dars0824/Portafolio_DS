@@ -1,7 +1,9 @@
+import type { PerspectiveCamera, Points, Scene, WebGLRenderer } from 'three';
+
 export interface IntroSceneRuntime {
-  renderer: any;
-  scene: any;
-  camera: any;
-  particles: any;
+  renderer: WebGLRenderer;
+  scene: Scene;
+  camera: PerspectiveCamera;
+  particles: Points;
   frameId: number;
 }

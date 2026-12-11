@@ -10,6 +10,8 @@
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { SmoothScrollService } from './core/smooth-scroll.service';
+
 import { AnprinciComponent } from './components/anprinci/anprinci';
 import { FooterComponent } from './components/footer/footer';
 import { MenuComponent } from './layout/menu/menu';
@@ -24,10 +26,12 @@ import { IntroStateService } from './services/intro-state.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App implements AfterViewInit, OnDestroy {
-  ngAfterViewInit(): void {
-    // no-op: reveal logic moved to the ScrollSpyDirective.
-  }
   private readonly introState = inject(IntroStateService);
+  private readonly smoothScroll = inject(SmoothScrollService);
+
+  ngAfterViewInit(): void {
+    this.smoothScroll.init();
+  }
 
   protected readonly introDone = computed(() => this.introState.introCompleted());
   protected readonly scrollButtonOpacity = signal(0);
@@ -64,6 +68,7 @@ export class App implements AfterViewInit, OnDestroy {
     }
 
     window.removeEventListener('scroll', this.scrollHandler);
+    this.smoothScroll.destroy();
 
     if (this.scrollRafId) {
       window.cancelAnimationFrame(this.scrollRafId);
@@ -76,10 +81,7 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   protected scrollToTop(): void {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    this.smoothScroll.scrollToTop();
   }
 
   private syncBackToTopVisibility(): void {
