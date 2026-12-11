@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.seq__track {
+  position: relative;
+}
+
+.seq__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-main);
+}
+
+:host(.is-static) .seq__stage {
+  position: relative;
+}
+
+.seq__poster,
+.seq__canvas {
+  object-fit: cover;
+}
+
+.seq__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.seq__canvas.is-drawn {
+  opacity: 1;
+}
+
+/* Degradado inferior para que los textos encima cumplan contraste AA. */
+.seq__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(11, 15, 25, 0.94) 0%, rgba(11, 15, 25, 0.7) 24%, transparent 55%),
+    linear-gradient(90deg, rgba(11, 15, 25, 0.5) 0%, transparent 50%);
+}
+
+.seq__layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+}
+
+.seq__captions {
+  position: relative;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: 8rem;
+  padding-bottom: clamp(2.5rem, 10vh, 6rem);
+}
+
+.seq__caption {
+  position: absolute;
+  left: 0;
+  bottom: clamp(2.5rem, 10vh, 6rem);
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-main);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.seq__static-list {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1.2rem auto 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) and (max-width: 1300px) {
+  .seq__captions,
+  .seq__static-list {
+    width: min(1180px, calc(100% - 6rem));
+  }
+}
+
+/* El contenido proyectado y los textos comparten la misma celda, abajo. */
+.seq__content,
+.seq__captions {
+  grid-area: 1 / 1;
+}

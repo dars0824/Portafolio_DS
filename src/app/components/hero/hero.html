@@ -1,50 +1,43 @@
-<div class="hero__media" aria-hidden="true">
-  @if (staticMode()) {
-  <img class="hero__still" [ngSrc]="stillSrc()" alt="" fill priority />
-  } @else {
-  <video
-    #video
-    class="hero__video"
-    autoplay
-    muted
-    playsinline
-    disablepictureinpicture
-    preload="metadata"
-    [poster]="posterSrc()"></video>
-  <canvas #fade class="hero__fade"></canvas>
-  }
-  <div class="hero__shade"></div>
-</div>
+<app-scroll-sequence
+  [desktop]="desktop"
+  [mobile]="mobile"
+  [length]="220"
+  [captions]="captions"
+  [priority]="true"
+  ariaLabel="Recorrido por un cable de fibra óptica y un data center hasta un globo terrestre protegido por un escudo de red"
+  (progress)="onProgress($event)">
+  <div #intro class="hero__intro">
+    <p class="hero__kicker">
+      Futuro Ingeniero en Ciberseguridad · Programador Frontend por Pasión
+    </p>
 
-<div class="hero__content" [class.is-revealed]="revealed()">
-  <p class="hero__kicker">
-    Futuro Ingeniero en Ciberseguridad · Programador Frontend por Pasión
-  </p>
-
-  <h1 #name class="hero__name">
-    <span class="sr-only">{{ name }}</span>
-    <span class="hero__name-visual" aria-hidden="true">
-      @for (word of nameWords; track $index) {
-      <span class="hero__word">
-        @for (char of word; track $index) {
-        <span class="hero__char">{{ char }}</span>
+    <h1 #name class="hero__name">
+      <span class="sr-only">{{ name }}</span>
+      <span class="hero__name-visual" aria-hidden="true">
+        @for (word of nameWords; track $index) {
+        <span class="hero__word">
+          @for (char of word; track $index) {
+          <span class="hero__char">{{ char }}</span>
+          }
+        </span>
         }
       </span>
-      }
-    </span>
-  </h1>
+    </h1>
 
-  <p class="hero__role">
-    Técnico orientado a soporte técnico de TIC, redes y ciberseguridad, con experiencia en
-    operación presencial y remota.
-  </p>
+    <p class="hero__role">
+      Técnico orientado a soporte técnico de TIC, redes y ciberseguridad, con experiencia en
+      operación presencial y remota.
+    </p>
 
-  <div class="hero__actions">
-    <button type="button" class="hero__button hero__button--primary" (click)="scrollToSection('experience')">
-      Ver experiencia
-    </button>
-    <button type="button" class="hero__button" (click)="scrollToSection('contact')">
-      Abrir contacto
-    </button>
+    <div class="hero__actions">
+      <button type="button" class="hero__button hero__button--primary" (click)="scrollToSection('experience')">
+        Ver experiencia
+      </button>
+      <button type="button" class="hero__button" (click)="scrollToSection('contact')">
+        Abrir contacto
+      </button>
+    </div>
+
+    <p class="hero__hint" aria-hidden="true"><span></span>Desliza para recorrer</p>
   </div>
-</div>
+</app-scroll-sequence>

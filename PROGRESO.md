@@ -104,3 +104,42 @@ Solo en `public/shared/fotos/diplomas` y sin uso: `CV Darwin Sosa.pdf` y los tre
 - El menú marca `aria-current` en la sección activa.
 - `SmoothScrollService.scrollToSection`: al terminar el recorrido comprueba si llegó y se reajusta, porque las secciones `@defer` crecen mientras se baja. Verificado: clic en "Proyectos" desde arriba deja la sección a 79 px (alto del menú + 12).
 - Entre 768 y 1300 px las secciones dejan un margen a la derecha para que los puntos no tapen las tarjetas.
+
+## Cambio pedido · el inicio deja de estar en bucle (11/12/2026)
+
+Pediste que el video del inicio **no** esté en bucle y que, como en Core Dental Artistic, **todos los videos avancen solo con el scroll**. Por eso el inicio pasó a usar el mismo `ScrollSequenceComponent` del Paso 4:
+- Se quitó el reproductor `<video>` con bucle y fundido del Paso 2, `public/videos/` (MP4/WebM/pósteres generados en ese paso) y `scripts/convert-videos.mjs` / `npm run videos`, que ya no sirven. Eran archivos creados en esta misma sesión; no se tocó nada de `public/shared` ni de `shared/videos`.
+- El nombre, el rol y los botones se ven desde el primer segundo sobre el primer cuadro (el cable de fibra) y se apartan en el primer 14 % del recorrido (quedan `inert` para que no reciban foco ocultos). Al llegar al globo (80–100 %) aparece "Soporte técnico, redes y ciberseguridad". Un indicador "Desliza para recorrer" invita a bajar.
+- El recorrido del inicio dura 220 vh de scroll.
+
+## Paso 4 · Secuencias de video con el scroll
+
+**Hecho**
+- `scripts/video-to-frames.mjs` (`npm run frames`), adaptado del de Core Dental: trabajos `hero`, `hero-movil`, `ciberseguridad`, `ciberseguridad-movil`, `gpon`, `gpon-movil`. Salida en `public/sequences/<nombre>/` (WebP, `poster-first.jpg`, `poster-last.jpg`, `manifest.json`) con el mismo límite de 12 MB (baja a 18 fps y luego a calidad 72/64 si se pasa). Escribe `src/app/shared/sequences.generated.ts` para los componentes. Se quitó el `fallback.mp4` del original porque el componente no lo usa.
+
+  | Secuencia | Cuadros | fps | Calidad | Tamaño | MB |
+  |---|---|---|---|---|---|
+  | hero | 289 | 24 | 82 | 1280×720 | 9,34 |
+  | hero-movil | 289 | 24 | 82 | 720×1280 | 11,07 |
+  | ciberseguridad | 241 | 24 | 82 | 1280×720 | 7,91 |
+  | ciberseguridad-movil | 241 | 24 | 82 | 720×1280 | 9,08 |
+  | gpon | 289 | 24 | 82 | 1280×720 | 8,87 |
+  | gpon-movil | 289 | 24 | 82 | 720×1280 | 9,85 |
+
+- `ScrollSequenceComponent` (`components/scroll-sequence`), traducido de `scroll-sequence.tsx`:
+  - Entradas: `desktop`, `mobile` (secuencias), `length` (vh), `ariaLabel`, `captions` (textos con tramo `from`–`to`), `priority`. Salida `progress` (0 a 1, emitida fuera de la zona de Angular).
+  - Escenario `position: sticky` dentro de una pista de `length + 100` svh; canvas que dibuja el cuadro según ScrollTrigger con `scrub: 0.5`; transformación "cover".
+  - `FramePlayer` (`frame-player.ts`): carga en dos pasadas (1 de cada 4 cuadros primero, el resto cuando la sección entra en pantalla), 6 descargas a la vez, empieza a una pantalla de distancia y en `requestIdleCallback`.
+  - Póster mientras carga; el canvas aparece con fundido al dibujar su primer cuadro.
+  - Versión vertical con `(max-aspect-ratio: 4/5)` o conexión 3G; con reduced-motion o ahorro de datos solo el póster final y los textos como lista.
+  - `role="img"` y `aria-label` en el canvas.
+  - Informa su avance a `SectionStateService.reportPinned()` → el anillo del punto de la sección en la navegación.
+  - Los textos encima se funden por tramo escribiendo estilos en el DOM (sin signals por cuadro).
+- Verificado en el navegador a 1440×900: el escenario queda fijo, a mitad de recorrido se ve el data center y al final el globo con el texto.
+
+**Errores encontrados y corregidos**
+- `.app-shell` tenía `overflow-x: hidden`, que rompe `position: sticky`: cambiado a `overflow-x: clip`.
+- El contenido proyectado no recibe los estilos encapsulados del componente: se envuelve en `.seq__content` para que comparta la celda de la grilla con los textos.
+
+**Pendiente / a decidir**
+- `public/sequences` pesa unos 61 MB en total (unos 1 700 archivos) y se sube a git porque Cloudflare Pages construye desde el repositorio. Cada visitante solo baja las secuencias de su formato (horizontal o vertical) y a medida que se acerca a cada sección.
