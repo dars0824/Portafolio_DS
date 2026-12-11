@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Videos descartados (no se usan en el sitio)
+/shared/videos/descartados/

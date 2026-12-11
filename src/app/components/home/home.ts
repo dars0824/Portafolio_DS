@@ -4,23 +4,23 @@ import {
   Component,
   OnDestroy,
   computed,
-  inject,
   signal
 } from '@angular/core';
 
-import { SmoothScrollService } from '../../core/smooth-scroll.service';
 
+import { prefersReducedMotion } from '../../core/gsap';
 import { ContactComponent } from '../contact/contact';
 import { CybersecurityComponent } from '../cybersecurity/cybersecurity';
 import { EducationComponent } from '../education/education';
+import { HeroComponent } from '../hero/hero';
 import { ExperienceComponent } from '../experience/experience';
 import { ProjectsComponent } from '../projects/projects';
 import { SkillsComponent } from '../skills/skills';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   imports: [
+    HeroComponent,
     SkillsComponent,
     EducationComponent,
     ExperienceComponent,
@@ -33,8 +33,6 @@ import { SkillsComponent } from '../skills/skills';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
-  private readonly smoothScroll = inject(SmoothScrollService);
-
   protected readonly terminalLines: string[] = [
     'Get-ADUser -Filter * -SearchBase "OU=Users"',
     'netsh interface ip show config',
@@ -49,6 +47,10 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private deleting = false;
 
   ngAfterViewInit(): void {
+    if (prefersReducedMotion()) {
+      this.typedCommand.set(this.terminalLines[0]);
+      return;
+    }
     this.schedule(220);
   }
 
@@ -56,10 +58,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     if (this.timeoutId) {
       window.clearTimeout(this.timeoutId);
     }
-  }
-
-  protected scrollToSection(sectionId: string): void {
-    this.smoothScroll.scrollToSection(sectionId);
   }
 
   private schedule(delayMs: number): void {

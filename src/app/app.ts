@@ -1,83 +1,62 @@
-﻿import {
-  AfterViewInit,
+import {
   ChangeDetectionStrategy,
   Component,
-  OnDestroy,
-  computed,
-  effect,
+  DestroyRef,
+  NgZone,
+  afterNextRender,
   inject,
   signal
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { SmoothScrollService } from './core/smooth-scroll.service';
-
-import { AnprinciComponent } from './components/anprinci/anprinci';
 import { FooterComponent } from './components/footer/footer';
+import { SmoothScrollService } from './core/smooth-scroll.service';
 import { MenuComponent } from './layout/menu/menu';
-import { IntroStateService } from './services/intro-state.service';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, AnprinciComponent, MenuComponent, FooterComponent],
+  imports: [RouterOutlet, MenuComponent, FooterComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class App implements AfterViewInit, OnDestroy {
-  private readonly introState = inject(IntroStateService);
+export class App {
   private readonly smoothScroll = inject(SmoothScrollService);
+  private readonly zone = inject(NgZone);
 
-  ngAfterViewInit(): void {
-    this.smoothScroll.init();
-  }
-
-  protected readonly introDone = computed(() => this.introState.introCompleted());
   protected readonly scrollButtonOpacity = signal(0);
-
-  private readonly themeEffect = effect(() => {
-    document.body.classList.toggle('intro-complete', this.introDone());
-  });
 
   private scrollRafId?: number;
 
-  private readonly scrollHandler = (): void => {
-    if (this.scrollRafId) {
-      return;
-    }
-
-    this.scrollRafId = window.requestAnimationFrame(() => {
-      this.scrollRafId = undefined;
-      this.syncBackToTopVisibility();
-    });
-  };
-
   constructor() {
-    if (typeof window === 'undefined') {
-      return;
-    }
+    const destroyRef = inject(DestroyRef);
 
-    window.addEventListener('scroll', this.scrollHandler, { passive: true });
-    this.syncBackToTopVisibility();
-  }
+    afterNextRender(() => {
+      this.smoothScroll.init();
 
-  ngOnDestroy(): void {
-    if (typeof window === 'undefined') {
-      return;
-    }
+      const onScroll = (): void => {
+        if (this.scrollRafId) {
+          return;
+        }
+        this.scrollRafId = window.requestAnimationFrame(() => {
+          this.scrollRafId = undefined;
+          this.syncBackToTopVisibility();
+        });
+      };
 
-    window.removeEventListener('scroll', this.scrollHandler);
-    this.smoothScroll.destroy();
+      this.zone.runOutsideAngular(() =>
+        window.addEventListener('scroll', onScroll, { passive: true })
+      );
+      this.syncBackToTopVisibility();
 
-    if (this.scrollRafId) {
-      window.cancelAnimationFrame(this.scrollRafId);
-    }
-  }
-
-  protected completeIntro(): void {
-    this.introState.completeIntro();
-    this.syncBackToTopVisibility();
+      destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        if (this.scrollRafId) {
+          window.cancelAnimationFrame(this.scrollRafId);
+        }
+        this.smoothScroll.destroy();
+      });
+    });
   }
 
   protected scrollToTop(): void {
@@ -85,24 +64,13 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   private syncBackToTopVisibility(): void {
-    if (typeof window === 'undefined' || !this.introDone()) {
-      this.scrollButtonOpacity.set(0);
-      return;
-    }
-
-    const threshold = 300;
+    const fadeStart = 300;
+    const fadeEnd = fadeStart + 150;
     const scrolled = window.scrollY;
-    const fadeStart = threshold;
-    const fadeEnd = threshold + 150;
+    const opacity = Math.min(1, Math.max(0, (scrolled - fadeStart) / (fadeEnd - fadeStart)));
 
-    if (scrolled < fadeStart) {
-      this.scrollButtonOpacity.set(0);
-    } else if (scrolled > fadeEnd) {
-      this.scrollButtonOpacity.set(1);
-    } else {
-      const opacity = (scrolled - fadeStart) / (fadeEnd - fadeStart);
-      this.scrollButtonOpacity.set(opacity);
+    if (opacity !== this.scrollButtonOpacity()) {
+      this.zone.run(() => this.scrollButtonOpacity.set(opacity));
     }
   }
-
 }

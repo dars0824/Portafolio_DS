@@ -61,3 +61,31 @@ Solo en `public/shared/fotos/diplomas` y sin uso: `CV Darwin Sosa.pdf` y los tre
 - Tecnologías tomadas del `package.json` real de ese proyecto: Next.js, React, GSAP, Three.js, Lenis.
 - Decisión: el enlace de GitHub (`github.com/dars0824/Coredentalartistic`) **no se muestra como enlace**, porque al ser privado los visitantes verían un error 404. Queda solo la nota de repositorio privado. Si lo quieres visible, se agrega en `links`.
 - Las tarjetas ahora aceptan varios enlaces (`links`) y una nota (`note`). Se quitó `mediaGradient`, que no se usaba en la plantilla. El enlace de GitHub del portafolio apunta ahora al repo `Portafolio_DS`.
+
+## Paso 2 · Inicio con video (reemplaza la intro)
+
+**Hecho**
+- Eliminados `app-anprinci`, `IntroStateService` y `models3D/intro-scene.model.ts`. El sitio se muestra completo desde que carga; `app.ts` ya no tiene estado de intro.
+- `scripts/convert-videos.mjs` (`npm run videos`): convierte `hero-red.mp4` y `hero-red-movil.mp4` a `public/videos/` en MP4 H.264 (+faststart) y WebM VP9, sin audio, y saca el póster del primer cuadro y una imagen final (globo). Si un archivo pasa de 3 MB lo rehace con más compresión.
+
+  | Archivo | MP4 | WebM | Póster | Imagen final |
+  |---|---|---|---|---|
+  | hero-red | 2,05 MB | 1,45 MB | 21 KB | 44 KB |
+  | hero-red-movil | 2,18 MB | 1,73 MB | 25 KB | 65 KB |
+
+- Nuevo `HeroComponent` (`components/hero`): video a pantalla completa (`autoplay muted playsinline`, `preload="metadata"`, póster). El código elige vertical u horizontal con `(orientation: portrait)` y WebM o MP4 según el navegador; si se gira la pantalla cambia de versión.
+- Se reproduce una vez; al terminar congela el último cuadro en un canvas, salta al punto del bucle y funde el canvas en 0,7 s (sin salto visible). Verificado en el navegador: tras 17 s el video iba por 10,7 s, en bucle.
+- El texto (kicker, nombre, rol y botones) aparece a los 8 s, con el primer scroll, si el video da error o si no arrancó en 2,5 s. El `h1` está en el HTML desde el inicio, oculto solo con opacidad. El nombre entra letra por letra con GSAP (0,93 s en total).
+- Degradado oscuro abajo y a la izquierda para contraste AA del texto.
+- Se pausa cuando la sección sale de pantalla (IntersectionObserver) o la pestaña se oculta.
+- Con `prefers-reduced-motion` o ahorro de datos/2G: solo una imagen fija (con `NgOptimizedImage`) y el texto visible sin animación.
+- La foto con su marco pasó a una franja "Sobre mí" justo después del video, dentro de la sección Inicio, con el titular, la descripción, idiomas y la terminal que ya existían.
+- `index.html`: `preload` del póster correcto según orientación (ayuda al LCP).
+- `.gitignore`: `/shared/videos/descartados/`.
+
+**Decisiones**
+- **Bucle desde 9,5 s y no desde 8 s.** Revisé los cuadros: entre 8 y 9,5 s todavía se ven los racks del data center entrando; desde 9,5 s solo está el globo con el escudo girando. Con un bucle de 4 s los racks reaparecerían en cada vuelta. Si prefieres exactamente 4 s, se cambia `LOOP_START` en `hero.ts`.
+- Con reduced-motion/ahorro de datos se muestra la imagen **final** (el globo) en vez del primer cuadro (que es casi negro), porque es lo que acompaña al texto. El póster del primer cuadro se usa mientras carga el video.
+- El texto de los botones quedó en minúscula ("Ver experiencia", "Abrir contacto").
+- Los videos originales de `shared/videos` (≈80 MB) no se suben a git, solo las versiones de `public/videos`. Decide si quieres versionarlos (quizá con Git LFS).
+- `.claude/skills` (43 MB con imágenes de demos) tampoco se sube a git.

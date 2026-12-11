@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "videos": "node scripts/convert-videos.mjs",
+    "frames": "node scripts/video-to-frames.mjs"
   },
   "prettier": {
     "printWidth": 100,

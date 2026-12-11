@@ -1,53 +1,30 @@
-<section id="home" data-menu-section class="home hero-section">
-  <div class="home__layout">
-    <div class="home__top">
-      <div class="home__intro">
-        <p class="home__kicker">Futuro Ingeniero en Ciberseguridad |
-          Programador Frontend por Pasión
-        </p>
-        <h1 class="home__name">Darwin Alfonso Sosa Santana</h1>
-        <p class="home__intro-text">
-          Técnico orientado a soporte técnico de TIC, redes y ciberseguridad con
-          experiencia
-          en operación presencial y remota.
-        </p>
-      </div>
+<section id="home" data-menu-section class="home-section">
+  <app-hero></app-hero>
 
-      <div class="home__visual">
-        <div class="home__portrait">
-          <div class="home__portrait-scan"></div>
-          <div class="home__portrait-core" role="img"
-            aria-label="Foto personal"></div>
-        </div>
+  <div class="home about">
+    <div class="about__visual">
+      <div class="home__portrait">
+        <div class="home__portrait-core" role="img" aria-label="Foto de Darwin Sosa"></div>
       </div>
     </div>
 
     <div class="home__copy">
+      <p class="home__kicker">Sobre mí</p>
       <h2 class="home__headline">
         Soporte técnico, redes y <span>ciberseguridad</span>
       </h2>
       <p class="home__description">
-        Estudiante de ITLA con experiencia como soporte técnico, disponibilidad
-        de
-        tiempo completo y enfoque en
-        administración de sistemas, Microsoft 365, conectividad y continuidad
-        operativa.
+        Estudiante de ITLA con experiencia como soporte técnico, disponibilidad de tiempo completo y
+        enfoque en administración de sistemas, Microsoft 365, conectividad y continuidad operativa.
       </p>
       <div class="home__meta" aria-label="Resumen profesional">
         <span>Idiomas: Inglés (B2), Español (Nativo)</span>
       </div>
 
       <div class="home__terminal" aria-label="Terminal simulada">
-        <span class="home__prompt">root@portfolio:~$</span>
+        <span class="home__prompt">root&#64;portfolio:~$</span>
         <span class="home__command">{{ typedCommand() }}</span>
         <span class="home__cursor"></span>
-      </div>
-
-      <div class="home__actions">
-        <button type="button" (click)="scrollToSection('experience')">Ver
-          Experiencia</button>
-        <button type="button" (click)="scrollToSection('contact')">Abrir
-          Contacto</button>
       </div>
     </div>
   </div>

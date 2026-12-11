@@ -67,7 +67,6 @@
   position: relative;
   z-index: 2;
   min-height: 100vh;
-  padding-top: calc(var(--menu-height, 96px) + 1rem);
 }
 
 .app-content {
@@ -124,15 +123,12 @@
   }
 }
 
-@media (max-width: 960px) {
-  .app-main {
-    padding-top: calc(var(--menu-height, 172px) + 0.9rem);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .app-spline-hero {
-    transform: none;
-    opacity: 1;
+  .app-shell__aurora {
+    animation: none;
+  }
+
+  .app-scroll-top {
+    transition: none;
   }
 }
