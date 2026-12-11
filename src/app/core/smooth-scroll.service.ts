@@ -48,12 +48,29 @@ export class SmoothScrollService {
     const offset = sectionId === 'home' ? 0 : -this.menuHeight();
 
     if (this.lenis) {
-      this.lenis.scrollTo(target, { offset, duration: 1.2 });
+      this.glideTo(target, offset, 1.2, 3);
       return;
     }
 
     const top = target.getBoundingClientRect().top + window.scrollY + offset;
     window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  /**
+   * Las secciones con @defer crecen al cargarse mientras se hace el recorrido, así que el destino
+   * se mueve: al terminar se comprueba y, si quedó corto, se reajusta (hasta `retries` veces).
+   */
+  private glideTo(target: HTMLElement, offset: number, duration: number, retries: number): void {
+    this.lenis?.scrollTo(target, {
+      offset,
+      duration,
+      onComplete: () => {
+        const miss = Math.abs(target.getBoundingClientRect().top + offset);
+        if (miss > 4 && retries > 0) {
+          this.glideTo(target, offset, 0.5, retries - 1);
+        }
+      }
+    });
   }
 
   scrollToTop(): void {

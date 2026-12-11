@@ -9,6 +9,7 @@
       type="button"
       class="menu-shell__link"
       [class.menu-shell__link--active]="activeSection() === section.id"
+      [attr.aria-current]="activeSection() === section.id ? 'true' : null"
       (click)="scrollTo(section.id)">
       <span>{{ section.shortLabel }}</span>
     </button>

@@ -11,7 +11,7 @@ import {
   standalone: true
 })
 export class ScrollSpyDirective implements OnDestroy {
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
   private observer?: IntersectionObserver;
 

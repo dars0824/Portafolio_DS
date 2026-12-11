@@ -89,3 +89,18 @@ Solo en `public/shared/fotos/diplomas` y sin uso: `CV Darwin Sosa.pdf` y los tre
 - El texto de los botones quedó en minúscula ("Ver experiencia", "Abrir contacto").
 - Los videos originales de `shared/videos` (≈80 MB) no se suben a git, solo las versiones de `public/videos`. Decide si quieres versionarlos (quizá con Git LFS).
 - `.claude/skills` (43 MB con imágenes de demos) tampoco se sube a git.
+
+## Paso 3 · Navegación por puntos
+
+**Hecho**
+- Barra de scroll nativa oculta en todo el sitio (`scrollbar-width: none` y `html::-webkit-scrollbar { display: none }`); quitados los estilos y variables de la barra menta.
+- `SectionStateService` (`core/section-state.service.ts`): única fuente de la sección activa con ScrollTrigger (una zona por sección, a mitad de pantalla) y `ScrollTrigger.refresh()` cuando cambia el alto de la página (las secciones cargan con `@defer`). **El menú superior y los puntos usan el mismo servicio** (esto adelanta lo que pedía el Paso 7). Se borró `animations/section-spy.ts` y la lógica duplicada del menú (IntersectionObserver + MutationObserver + cálculo por scroll).
+- `SectionRailComponent` (`layout/section-rail`), traducido de `section-rail.tsx`:
+  - Fijo a la derecha y centrado; un punto por sección y 2 puntos intermedios que se encienden con el avance (ScrollTrigger escribiendo estilos en el DOM, sin signals por scroll).
+  - Activo: punto más grande con brillo menta; pastilla con el nombre a la izquierda (fondo #0b0f19 al 70 % con desenfoque) que se atenúa tras 2,5 s sin scroll y vuelve al moverse, al pasar el mouse o con el foco.
+  - Anillo de avance para las secciones con video fijo: las secuencias lo informan con `SectionStateService.reportPinned()` (se conecta en el Paso 4).
+  - Cada punto es un `<button>` con `aria-label`, `aria-current` y foco visible; clic → Lenis.
+  - Celular (< 768 px): puntos de 4 px, sin pastilla, `aria-hidden` y sin foco.
+- El menú marca `aria-current` en la sección activa.
+- `SmoothScrollService.scrollToSection`: al terminar el recorrido comprueba si llegó y se reajusta, porque las secciones `@defer` crecen mientras se baja. Verificado: clic en "Proyectos" desde arriba deja la sección a 79 px (alto del menú + 12).
+- Entre 768 y 1300 px las secciones dejan un margen a la derecha para que los puntos no tapen las tarjetas.

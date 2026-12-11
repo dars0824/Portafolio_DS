@@ -1,0 +1,35 @@
+<nav class="rail" aria-label="Secciones de la página">
+  <ol class="rail__list">
+    @for (section of sections; track section.id; let last = $last) {
+    <li class="rail__item">
+      <button
+        type="button"
+        class="rail__dot"
+        [class.is-active]="state.active() === section.id"
+        [attr.aria-label]="section.label"
+        [attr.aria-current]="state.active() === section.id ? 'true' : null"
+        [attr.tabindex]="mobile() ? -1 : null"
+        (click)="go(section.id)">
+        <span class="rail__core" aria-hidden="true"></span>
+        <svg class="rail__ring" viewBox="0 0 24 24" aria-hidden="true">
+          <circle
+            [attr.data-ring-for]="section.id"
+            cx="12"
+            cy="12"
+            [attr.r]="ringRadius"
+            [attr.stroke-dasharray]="ringLength"
+            [attr.stroke-dashoffset]="ringLength" />
+        </svg>
+        <span class="rail__pill" aria-hidden="true">{{ section.label }}</span>
+      </button>
+      @if (!last) {
+      <span class="rail__ticks" [attr.data-ticks-for]="section.id" aria-hidden="true">
+        @for (tick of ticks; track tick) {
+        <span class="rail__tick"></span>
+        }
+      </span>
+      }
+    </li>
+    }
+  </ol>
+</nav>

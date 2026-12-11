@@ -1,0 +1,163 @@
+:host {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  z-index: 80;
+  transform: translateY(-50%);
+  color: var(--cyber-cyan);
+}
+
+.rail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rail__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rail__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rail__dot:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: 2px;
+}
+
+.rail__core {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 255, 198, 0.4);
+  transition: width 300ms ease, height 300ms ease, background-color 300ms ease, box-shadow 300ms ease;
+}
+
+.rail__dot:hover .rail__core {
+  background: rgba(0, 255, 198, 0.8);
+}
+
+.rail__dot.is-active .rail__core {
+  width: 10px;
+  height: 10px;
+  background: var(--cyber-cyan);
+  box-shadow:
+    0 0 0 4px rgba(0, 255, 198, 0.16),
+    0 0 14px rgba(0, 255, 198, 0.55);
+}
+
+.rail__ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.rail__ring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.rail__pill {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  top: 50%;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(0, 255, 198, 0.25);
+  border-radius: 999px;
+  background: rgba(11, 15, 25, 0.7);
+  backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* Activa y en movimiento (o con el mouse encima de la barra): se ve su nombre. */
+:host(.is-awake) .rail__dot.is-active .rail__pill,
+.rail__dot:hover .rail__pill,
+.rail__dot:focus-visible .rail__pill {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.rail__ticks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-block: 3px;
+}
+
+.rail__tick {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.25;
+  transition: opacity 300ms ease;
+}
+
+/* Celular: puntos de 4 px solo indicativos; el menú es la navegación. */
+:host(.is-mobile) {
+  right: 0.2rem;
+  pointer-events: none;
+}
+
+:host(.is-mobile) .rail__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+:host(.is-mobile) .rail__core,
+:host(.is-mobile) .rail__dot.is-active .rail__core {
+  width: 4px;
+  height: 4px;
+  box-shadow: none;
+}
+
+:host(.is-mobile) .rail__ring,
+:host(.is-mobile) .rail__pill,
+:host(.is-mobile) .rail__ticks {
+  display: none;
+}
+
+:host(.is-mobile) .rail__item + .rail__item {
+  margin-top: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__core,
+  .rail__pill,
+  .rail__tick,
+  .rail__ring circle {
+    transition: none;
+  }
+}

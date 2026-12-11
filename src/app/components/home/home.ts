@@ -4,11 +4,14 @@ import {
   Component,
   OnDestroy,
   computed,
+  inject,
   signal
 } from '@angular/core';
 
 
 import { prefersReducedMotion } from '../../core/gsap';
+import { SectionStateService } from '../../core/section-state.service';
+import { SectionRailComponent } from '../../layout/section-rail/section-rail';
 import { ContactComponent } from '../contact/contact';
 import { CybersecurityComponent } from '../cybersecurity/cybersecurity';
 import { EducationComponent } from '../education/education';
@@ -21,6 +24,7 @@ import { SkillsComponent } from '../skills/skills';
   selector: 'app-home',
   imports: [
     HeroComponent,
+    SectionRailComponent,
     SkillsComponent,
     EducationComponent,
     ExperienceComponent,
@@ -33,6 +37,8 @@ import { SkillsComponent } from '../skills/skills';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
+  private readonly sectionState = inject(SectionStateService);
+
   protected readonly terminalLines: string[] = [
     'Get-ADUser -Filter * -SearchBase "OU=Users"',
     'netsh interface ip show config',
@@ -47,6 +53,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private deleting = false;
 
   ngAfterViewInit(): void {
+    this.sectionState.observe();
+
     if (prefersReducedMotion()) {
       this.typedCommand.set(this.terminalLines[0]);
       return;
@@ -55,6 +63,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.sectionState.disconnect();
     if (this.timeoutId) {
       window.clearTimeout(this.timeoutId);
     }

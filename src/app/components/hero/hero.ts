@@ -36,7 +36,7 @@ const NAME = 'Darwin Alfonso Sosa Santana';
 })
 export class HeroComponent {
   private readonly zone = inject(NgZone);
-  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly smoothScroll = inject(SmoothScrollService);
 

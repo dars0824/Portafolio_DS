@@ -11,10 +11,6 @@
   --font-display: 'Sora', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-
-  --scroll-track: rgba(7, 13, 23, 0.92);
-  --scroll-thumb: rgba(0, 255, 198, 0.62);
-  --scroll-thumb-strong: rgba(0, 255, 198, 0.9);
 }
 
 * {
@@ -42,9 +38,13 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
+/* Barra de scroll nativa oculta (el scroll sigue funcionando); la navegación es por puntos. */
 html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -88,47 +88,6 @@ button {
     filter: none;
   }
 }
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: var(--scroll-track);
-  border-radius: 999px;
-}
-
-*::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 255, 198, 0.48) 0%,
-      rgba(0, 212, 255, 0.52) 65%,
-      rgba(0, 255, 198, 0.58) 100%
-    )
-    padding-box;
-  box-shadow: inset 0 0 0 1px rgba(0, 255, 198, 0.34);
-  transition: border 180ms ease, box-shadow 180ms ease, background 180ms ease;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  border: 0;
-  background:
-    linear-gradient(
-      180deg,
-      var(--scroll-thumb-strong) 0%,
-      rgba(0, 212, 255, 0.95) 55%,
-      rgba(0, 255, 198, 0.95) 100%
-    )
-    padding-box;
-  box-shadow:
-    0 0 0 1px rgba(0, 255, 198, 0.92),
-    0 0 14px rgba(0, 255, 198, 0.45);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
