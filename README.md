@@ -1,12 +1,10 @@
 # 💼 Portafolio Personal - Darwin Sosa
 
-Portafolio profesional desarrollado con Angular para mostrar mi perfil como **Auxiliar de Sistemas, Soporte Técnico y futuro profesional en Ciberseguridad**.
+Portafolio profesional desarrollado con Angular para mostrar mi perfil como **técnico de soporte informático, redes y futuro profesional en Ciberseguridad**.
 
-El objetivo del proyecto es presentar mis habilidades, experiencia, certificaciones, proyectos y facilitar el contacto con reclutadores y empresas.
+El objetivo del proyecto es presentar mis habilidades, experiencia, certificaciones y proyectos, y facilitar el contacto con reclutadores y empresas.
 
 ## 🌐 Demo
-
-Puedes visitar el portafolio aquí:
 
 > https://portafolio-ds.pages.dev
 
@@ -14,27 +12,25 @@ Puedes visitar el portafolio aquí:
 
 ## 🚀 Características
 
-- Diseño moderno y totalmente responsive.
-- Interfaz desarrollada con Angular 21.
-- Navegación fluida entre secciones.
-- Información profesional organizada.
-- Sección de habilidades técnicas.
-- Experiencia laboral.
-- Formación académica.
-- Proyectos destacados.
-- Información de contacto.
+- Inicio con un video que avanza con el scroll (secuencia de cuadros en canvas), con el contenido visible desde el primer segundo.
+- Menú lateral tipo Dock: íconos que se agrandan al pasar el mouse, nombre de la sección activa, borde de avance en las secciones con video y panel desplegable con todas las secciones. En el teléfono se abre con un botón.
+- Scroll suave con Lenis y barra de scroll nativa oculta.
+- Secciones: Inicio y Sobre mí, Habilidades, Educación, Experiencia, Proyectos, Contacto, Zona Ciberseguridad y Redes GPON.
+- Zona Ciberseguridad y Redes GPON con secuencias de video controladas por el scroll y textos sincronizados.
+- Animaciones de aparición y parallax con GSAP ScrollTrigger.
+- Respeta `prefers-reduced-motion` y el ahorro de datos: sin animaciones y con imágenes fijas.
+- Diseño responsive (escritorio, tablet y teléfono, con videos verticales en pantallas angostas).
 
 ---
 
 ## 🛠 Tecnologías utilizadas
 
-- Angular 21
+- Angular 21 (componentes standalone, signals, OnPush, `@defer`)
 - TypeScript
-- HTML5
-- CSS3
+- GSAP + ScrollTrigger
+- Lenis
+- ffmpeg (por `ffmpeg-static`) para convertir los videos en cuadros WebP
 - Cloudflare Pages
-- Git
-- GitHub
 
 ---
 
@@ -43,72 +39,61 @@ Puedes visitar el portafolio aquí:
 ```
 src/
 ├── app/
-│   ├── components/
-│   ├── pages/
-│   ├── shared/
-│   └── services/
-├── assets/
-├── environments/
+│   ├── components/      # secciones (hero, home, skills, education, experience, projects,
+│   │                    #   contact, cybersecurity, gpon, footer) y scroll-sequence
+│   ├── core/            # gsap.ts, smooth-scroll.service.ts, section-state.service.ts
+│   ├── directives/      # reveal.directive.ts (aparición con ScrollTrigger)
+│   ├── layout/side-nav/ # menú lateral tipo Dock
+│   └── shared/          # datos de secciones, rutas de archivos y secuencias generadas
 └── styles.css
+public/
+├── sequences/           # cuadros WebP, pósteres y manifest de cada video (generados)
+└── shared/              # fotos, diplomas y CV
+scripts/
+└── video-to-frames.mjs  # npm run frames
+shared/videos/           # videos originales (no se suben a git)
 ```
 
 ---
 
 ## ⚙️ Instalación
 
-Clona el repositorio:
-
 ```bash
 git clone https://github.com/dars0824/Portafolio_DS
-```
-
-Entra al proyecto:
-
-```bash
-cd nombre-del-proyecto
-```
-
-Instala las dependencias:
-
-```bash
+cd Portafolio_DS
 npm install
+npm start
 ```
 
-Inicia el servidor de desarrollo:
+Luego abre `http://localhost:4200`.
+
+---
+
+## 🎞 Videos con scroll
+
+Los videos originales van en `shared/videos/` (versión horizontal y versión `-movil` vertical). Para regenerar las secuencias:
 
 ```bash
-ng serve
+npm run frames
 ```
 
-Luego abre:
-
-```
-http://localhost:4200
-```
+El script convierte cada video en cuadros WebP dentro de `public/sequences/<nombre>/`, crea los pósteres y el `manifest.json`, y escribe `src/app/shared/sequences.generated.ts`. Si una secuencia pasa de 12 MB, baja a 18 cuadros por segundo o reduce la calidad.
 
 ---
 
 ## 📦 Build de producción
 
 ```bash
-ng build
+npm run build
 ```
 
-Los archivos compilados se generarán en:
+Los archivos compilados quedan en `dist/Portafolio/browser`.
 
+## 🧪 Pruebas
+
+```bash
+npm test
 ```
-dist/
-```
-
----
-
-## 📱 Responsive
-
-El proyecto está optimizado para:
-
-- 💻 Escritorio
-- 📱 Teléfonos móviles
-- 📲 Tablets
 
 ---
 
@@ -116,10 +101,8 @@ El proyecto está optimizado para:
 
 - Modo claro/oscuro.
 - Versiones en español e inglés.
-- Animaciones avanzadas.
 - Blog personal.
 - Integración con GitHub API.
-- Descarga del CV en PDF.
 
 ---
 
@@ -127,10 +110,10 @@ El proyecto está optimizado para:
 
 **Darwin Alfonso Sosa Santana**
 
-- Soporte Técnico
+- Soporte técnico
 - Redes
 - Ciberseguridad
-- Angular Developer
+- Desarrollo frontend con Angular
 
 ---
 
