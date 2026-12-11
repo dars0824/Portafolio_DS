@@ -206,3 +206,4 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
 - Verificado en el navegador:
   - 1440×900: aumento y globo con "Educación"; el panel abierto lleva a Proyectos y se cierra.
   - 375×812: botón y panel.
+- **Ajuste pedido:** la barra de avance del video ya no es un círculo. Es un borde con la misma forma de cuadrado redondeado que el ícono (`<rect rx>` con `pathLength="100"`). Empieza arriba y avanza en el sentido del reloj. El punto de sección activa se movió un poco a la derecha para no quedar encima del borde. Verificado: al 60 % de la Zona Ciberseguridad el borde cubre la parte de arriba, el lado derecho y parte de abajo del ícono.

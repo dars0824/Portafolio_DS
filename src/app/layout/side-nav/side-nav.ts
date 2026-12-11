@@ -22,14 +22,14 @@ const IDLE_MS = 2500;
 const MAGNIFY = 0.55;
 /** Distancia en px a la que el aumento llega a cero. */
 const MAGNIFY_RANGE = 120;
-const RING_R = 22;
-const RING_C = 2 * Math.PI * RING_R;
+/** Largo normalizado (pathLength) del borde de avance, que sigue la forma del ícono. */
+const RING_LENGTH = 100;
 
 /**
  * Menú lateral tipo Dock: reemplaza al menú superior y a la barra de scroll.
  * - Cerrado: una columna de íconos a la derecha; el que está bajo el mouse y sus vecinos se agrandan
  *   y muestran su nombre. La sección activa se marca con un punto y, en las secuencias de video,
- *   con un anillo de avance.
+ *   con un borde de avance que sigue la forma del ícono.
  * - Abierto (botón de menú): el panel se despliega con el nombre completo de cada sección.
  * En celular solo se ve el botón; el panel se abre encima del contenido.
  */
@@ -55,8 +55,6 @@ export class SideNavComponent {
 
   protected readonly sections = PORTFOLIO_SECTIONS;
   protected readonly icons = NAV_ICONS;
-  protected readonly ringRadius = RING_R;
-  protected readonly ringLength = RING_C;
 
   protected readonly open = signal(false);
   protected readonly awake = signal(true);
@@ -196,12 +194,12 @@ export class SideNavComponent {
   }
 
   private paintRing(sectionId: string, active: boolean, progress: number): void {
-    const ring = this.host.nativeElement.querySelector<SVGCircleElement>(`[data-ring-for="${sectionId}"]`);
+    const ring = this.host.nativeElement.querySelector<SVGRectElement>(`[data-ring-for="${sectionId}"]`);
     if (!ring) {
       return;
     }
     ring.style.opacity = active ? '1' : '0';
-    ring.style.strokeDashoffset = String(RING_C * (1 - progress));
+    ring.style.strokeDashoffset = String(RING_LENGTH * (1 - progress));
   }
 
   private setAwake(value: boolean): void {

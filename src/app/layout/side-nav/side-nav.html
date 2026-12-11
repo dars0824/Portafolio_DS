@@ -36,13 +36,16 @@
             }
           </svg>
           <svg class="dock__ring" viewBox="0 0 48 48">
-            <circle
+            <rect
               [attr.data-ring-for]="section.id"
-              cx="24"
-              cy="24"
-              [attr.r]="ringRadius"
-              [attr.stroke-dasharray]="ringLength"
-              [attr.stroke-dashoffset]="ringLength" />
+              x="1"
+              y="1"
+              width="46"
+              height="46"
+              rx="16"
+              pathLength="100"
+              stroke-dasharray="100"
+              stroke-dashoffset="100" />
           </svg>
         </span>
         <span class="dock__label">{{ section.label }}</span>

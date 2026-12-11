@@ -163,7 +163,7 @@
   content: '';
   position: absolute;
   top: 50%;
-  right: -0.32rem;
+  right: -0.5rem;
   width: 4px;
   height: 4px;
   border-radius: 999px;
@@ -177,17 +177,17 @@
   outline-offset: 3px;
 }
 
-/* Anillo de avance de las secuencias de video. */
+/* Borde de avance de las secuencias de video: mismo cuadrado redondeado que el ícono. */
 .dock__ring {
   position: absolute;
-  inset: -5px;
-  width: calc(100% + 10px);
-  height: calc(100% + 10px);
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
   pointer-events: none;
-  transform: rotate(-90deg);
 }
 
-.dock__ring circle {
+.dock__ring rect {
   fill: none;
   stroke: var(--cyber-cyan);
   stroke-width: 1.6;
@@ -318,7 +318,7 @@
   .dock__btn,
   .dock__icon,
   .dock__label,
-  .dock__ring circle {
+  .dock__ring rect {
     transition: none;
   }
 
