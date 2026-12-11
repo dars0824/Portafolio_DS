@@ -15,6 +15,7 @@ import { SectionRailComponent } from '../../layout/section-rail/section-rail';
 import { ContactComponent } from '../contact/contact';
 import { CybersecurityComponent } from '../cybersecurity/cybersecurity';
 import { EducationComponent } from '../education/education';
+import { GponComponent } from '../gpon/gpon';
 import { HeroComponent } from '../hero/hero';
 import { ExperienceComponent } from '../experience/experience';
 import { ProjectsComponent } from '../projects/projects';
@@ -30,6 +31,7 @@ import { SkillsComponent } from '../skills/skills';
     ExperienceComponent,
     ProjectsComponent,
     CybersecurityComponent,
+    GponComponent,
     ContactComponent
   ],
   templateUrl: './home.html',

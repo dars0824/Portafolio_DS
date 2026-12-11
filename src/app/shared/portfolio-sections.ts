@@ -11,5 +11,6 @@ export const PORTFOLIO_SECTIONS: PortfolioSection[] = [
   { id: 'experience', label: 'Experiencia', shortLabel: 'Experiencia' },
   { id: 'projects', label: 'Proyectos', shortLabel: 'Proyectos' },
   { id: 'contact', label: 'Contacto', shortLabel: 'Contacto' },
-  { id: 'cybersecurity', label: 'Zona Ciberseguridad', shortLabel: 'Ciber' }
+  { id: 'cybersecurity', label: 'Zona Ciberseguridad', shortLabel: 'Ciber' },
+  { id: 'gpon', label: 'Redes GPON', shortLabel: 'GPON' }
 ];

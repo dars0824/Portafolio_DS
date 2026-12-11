@@ -158,3 +158,18 @@ Pediste que el video del inicio **no** esté en bucle y que, como en Core Dental
 - `SmoothScrollService`: el `ScrollTrigger.refresh()` que disparan las secciones al cargar corta la animación de Lenis, así que `onComplete` no siempre llega. Ahora se comprueba con un temporizador al terminar y se reintenta hasta 4 veces. Verificado: desde arriba, clic en "Zona Ciberseguridad" deja la sección a 79 px.
 - `NgOptimizedImage` no admite `sizes` en px (error NG02952): cambiado a `25vw`.
 - Los estilos `.content-block` estaban copiados en 5 componentes: ahora están una sola vez en `styles.css` (Experiencia conserva su variante con desenfoque).
+
+## Paso 6 · Redes GPON
+
+**Hecho**
+- Nueva sección `gpon` justo después de la Zona Ciberseguridad, con su propio punto en la navegación ("Redes GPON") y en el menú superior ("GPON"). Entrada agregada a `PORTFOLIO_SECTIONS`.
+- Componente `GponComponent` (`components/gpon/gpon.ts`, plantilla en línea): secuencia `gpon` de 300 vh y, debajo, el párrafo pedido.
+- Los porcentajes de los textos se midieron sobre los cuadros reales (video de 12 s): 0–3 s puertos de la OLT, 4–5 s la fibra sale por la bandeja, 6–7 s el splitter, 8–12 s el pasillo. Quedaron así:
+  1. "También manejo redes GPON" 0–28 %
+  2. "OLT: el equipo central que reparte el servicio por fibra" 28–48 %
+  3. "Splitter: una fibra se divide para llegar a muchos clientes" 48–64 %
+  4. "ONT: la fibra llega a cada casa u oficina" 64–100 %
+- Verificado en el navegador (1440×900): al 12 %, 38 %, 56 % y 85 % se ve solo el texto que corresponde y la imagen coincide (OLT, fibra, splitter, pasillo). El clic en el punto "Redes GPON" lleva a la sección y el menú marca "GPON".
+
+**Espera tu confirmación**
+- El párrafo final: "Conozco cómo funciona una red de fibra óptica GPON, desde la OLT y sus puertos PON hasta los splitters y las ONT de los clientes, y cómo se configura y se le da soporte." No se escribió nada sobre trabajo en un ISP ni instalaciones de fibra. Si confirmas experiencia real, se agrega.
