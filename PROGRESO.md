@@ -289,3 +289,64 @@ Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, co
 4. **Riel de Educación.** El relleno con `scaleY` y un brillo de ~4000 px de alto hacía que la GPU redibujara la capa entera (139 ms en la traza). Ahora el relleno se desliza con `translateY` dentro de la pista recortada (`overflow: hidden`), con `will-change` en el relleno y la cápsula.
 
 **Resultado (GPU real, producción):** el peor cuadro bajó de 184 ms a 67 ms; en Educación el peor queda en 33 ms. Los cuadros lentos quedan entre 1 % y 2 %.
+
+## Paso 8 (parte 3): auditoría final
+
+**Barra de Educación.** Recuperó el brillo del rediseño. Como el relleno ahora se desliza en vez de escalarse, la sombra se dibuja una sola vez. La pista recorta solo arriba y abajo (`clip-path: inset(0 -20px)`) para que el brillo salga a los lados. Con GPU real queda en 1 % de cuadros lentos y el peor en 50 ms.
+
+**Accesibilidad.** Lighthouse marcaba 95 por dos fallos. Corregidos, vuelve a 100:
+- Las vistas previas de certificados repetían como `alt` el mismo texto del enlace: ahora `alt=""`, y el enlace se nombra con su leyenda.
+- El enlace del logo de la empresa en Experiencia no tenía nombre accesible. Ahora es decorativo (`aria-hidden`, `tabindex="-1"`, `alt=""`) porque el nombre de la empresa al lado ya lleva al mismo sitio.
+
+**Lighthouse (mediana de 3 corridas, build de producción servido con gzip):**
+
+| | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Antes, móvil (sitio publicado) | 84 | 100 | 100 | 82 | 3.6 s | 113 ms | 0.001 |
+| Antes, escritorio (sitio publicado) | 98 | 100 | 100 | 82 | 0.9 s | 1 ms | 0.000 |
+| Ahora, móvil | 72 | 100 | 100 | 100 | 6.0 s | 110 ms | 0.002 |
+| Ahora, escritorio | 97 | 100 | 100 | 100 | 1.2 s | 26 ms | 0.002 |
+
+Accesibilidad 100 se midió después de corregir los dos fallos; las otras columnas son de la corrida de 3+3.
+
+**Lectura honesta del LCP móvil.** El sitio se dibuja en el navegador (sin prerender), así que el texto del inicio (`p.hero__role`) no existe hasta que corre el JavaScript. Lighthouse simula un celular lento y le cuenta todo ese trabajo como "render delay" (93 % del LCP). Con un navegador real el texto aparece junto con el primer pintado (≈0.9 s sin limitar la CPU). La versión anterior pesaba menos JavaScript (no tenía GSAP, Lenis ni las secuencias), por eso marcaba menos.
+
+**Solución propuesta (no aplicada):** prerenderizar la página con `@angular/ssr` (`outputMode: "static"`). El HTML saldría con el texto ya escrito y el LCP bajaría a la altura del FCP. Requiere una dependencia nueva y revisar que ningún componente use `window` o `document` fuera de `afterNextRender`, así que queda para cuando se apruebe.
+
+**Revisión visual:**
+- 1440×900 y 375×812, hacia abajo y hacia arriba.
+- No hay scroll horizontal en celular.
+- El menú marca la sección activa en ambos sentidos.
+- La barra de Educación sigue la línea de lectura y enciende los puntos.
+- El botón "Mostrar más" funciona.
+- No se cargan recursos de CDN externos salvo Google Fonts.
+
+## Resumen final
+
+**Hecho (pasos 1 a 8, en la rama `reestructura`):**
+- Inicio y secciones de Ciberseguridad y GPON con video que avanza con el scroll.
+- Menú lateral tipo Dock con la sección activa.
+- Core Dental Artistic en Proyectos.
+- Animaciones de aparición y parallax.
+- Barra de progreso nueva en Educación.
+- Liquid Glass solo en el menú.
+- Limpieza de código y dependencias.
+- Imágenes WebP.
+- `robots.txt` y `sitemap.xml`.
+- Auditoría de scroll: de 59 % a 1–2 % de cuadros lentos.
+
+**Falta o queda a decisión de Darwin:**
+- Paso 9 (desplegar en Cloudflare): no ejecutado, como indica el archivo de pasos. La rama tampoco se subió a GitHub.
+- Prerender con `@angular/ssr` para bajar el LCP móvil (ver arriba).
+- Decidir si la terminal de "Sobre mí" se quita también (se quitó la de Ciberseguridad).
+- Inglés: Habilidades dice **B1** y "Sobre mí" dice **B2**. Hay que confirmar cuál es el correcto.
+- Confirmar el texto del párrafo de Redes GPON.
+- Decidir si se unifican las fotos duplicadas de `src/app/shared/fotos` y `public/shared/fotos`. No se borró nada.
+- Decidir si se versionan los videos originales de `shared/videos` (Git LFS). Hoy no están en git.
+
+**Cómo correrlo en local:**
+- `npm install`
+- `npm start` sirve el modo desarrollo en http://localhost:4200. Es más lento a propósito: no sirve para juzgar la fluidez.
+- `npm run build` genera la versión de producción en `dist/Portafolio/browser`. Esa es la que se sube a Cloudflare Pages.
+- `npm run frames` regenera los cuadros WebP de las secuencias a partir de `shared/videos`.
+- `npm test` corre las pruebas.

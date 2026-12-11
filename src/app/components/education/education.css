@@ -25,7 +25,8 @@
   border-radius: 999px;
   background: rgba(214, 240, 255, 0.08);
   box-shadow: inset 0 0 0 1px rgba(214, 240, 255, 0.06);
-  overflow: hidden;
+  /* Recorta arriba y abajo (el relleno escondido no se ve) pero deja salir el brillo a los lados. */
+  clip-path: inset(0 -20px round 999px);
 }
 
 .timeline__fill {
@@ -33,6 +34,8 @@
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(180deg, var(--neon-blue), var(--cyber-cyan) 70%, rgba(0, 255, 198, 0.6));
+  /* Al deslizarse (y no escalarse) la capa se dibuja una sola vez: el brillo no cuesta en el scroll. */
+  box-shadow: 0 0 12px rgba(0, 255, 198, 0.45);
   transform: translateY(-100%);
   will-change: transform;
 }
