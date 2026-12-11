@@ -14,11 +14,6 @@
   transition: border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.project-card__media {
-  min-height: 130px;
-  border-bottom: 1px solid rgba(230, 241, 255, 0.1);
-}
-
 .project-card__body {
   padding: 0.9rem;
   display: grid;

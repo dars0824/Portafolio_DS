@@ -7,6 +7,7 @@ import {
   afterNextRender,
   inject
 } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { ScrollTrigger, gsap, prefersReducedMotion } from '../../core/gsap';
 import { RevealDirective } from '../../directives/reveal.directive';
 
@@ -30,7 +31,7 @@ interface ExperienceItem {
 
 @Component({
   selector: 'app-experience',
-  imports: [RevealDirective],
+  imports: [NgOptimizedImage, RevealDirective],
   templateUrl: './experience.html',
   styleUrl: './experience.css',
   changeDetection: ChangeDetectionStrategy.OnPush

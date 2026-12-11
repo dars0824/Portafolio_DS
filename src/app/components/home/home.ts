@@ -8,7 +8,6 @@ import {
   signal
 } from '@angular/core';
 
-
 import { prefersReducedMotion } from '../../core/gsap';
 import { SectionStateService } from '../../core/section-state.service';
 import { ContactComponent } from '../contact/contact';

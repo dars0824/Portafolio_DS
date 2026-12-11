@@ -7,7 +7,7 @@ import { ScrollTrigger } from './gsap';
 export type PinnedListener = (sectionId: string, active: boolean, progress: number) => void;
 
 /**
- * Única fuente de la sección activa: la usan el menú superior y la navegación por puntos.
+ * Única fuente de la sección activa: la usa el menú lateral (íconos y panel).
  * Usa ScrollTrigger (una zona por sección, entre la mitad de la pantalla) y refresca las
  * posiciones cuando cambia el alto de la página (las secciones cargan con @defer).
  */

@@ -1,5 +1,6 @@
 :host {
   --size: clamp(2.1rem, 5vh, 2.6rem);
+  --pad: 0.45rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed;
   top: 50%;
@@ -14,10 +15,11 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 0.4rem;
-  width: calc(var(--size) + 0.9rem);
-  padding: 0.45rem;
+  width: calc(var(--size) + 2 * var(--pad) + 2px);
+  padding: var(--pad);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 1.3rem;
+  /* Esquinas concéntricas con las de los íconos (30 % de su lado) más el relleno. */
+  border-radius: calc(var(--size) * 0.3 + var(--pad));
   background: rgba(11, 15, 25, 0.55);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -292,8 +294,8 @@
     transform: none;
   }
 
-  :host(:not(.is-open)) .dock {
-    padding: 0.3rem;
+  :host(:not(.is-open)) {
+    --pad: 0.3rem;
   }
 
   :host(:not(.is-open)) .dock__head {

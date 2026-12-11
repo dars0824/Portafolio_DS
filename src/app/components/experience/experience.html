@@ -12,12 +12,10 @@
         <img
           class="experience-card__image"
           [class.experience-card__image--logo]="item.company === 'RAMVAR Computadoras SRL'"
-          [src]="item.imageSrc"
+          [ngSrc]="item.imageSrc"
           [alt]="`Foto de ${item.company}`"
-          loading="lazy"
-          decoding="async"
-          width="800"
-          height="560" />
+          fill
+          sizes="(max-width: 900px) 100vw, 45vw" />
       </div>
       }
       <p class="experience-card__period">{{ item.period }}</p>

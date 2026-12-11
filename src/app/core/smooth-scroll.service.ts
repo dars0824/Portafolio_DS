@@ -46,14 +46,12 @@ export class SmoothScrollService {
       return;
     }
 
-    const offset = 0;
-
     if (this.lenis) {
-      this.glideTo(target, offset, 1.2, 4);
+      this.glideTo(target, 1.2, 4);
       return;
     }
 
-    const top = target.getBoundingClientRect().top + window.scrollY + offset;
+    const top = target.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
@@ -62,22 +60,22 @@ export class SmoothScrollService {
    * `ScrollTrigger.refresh()` que eso provoca puede cortar la animación de Lenis. Por eso no se
    * confía en `onComplete`: al acabar el tiempo se comprueba si llegó y, si no, se reintenta.
    */
-  private glideTo(target: HTMLElement, offset: number, duration: number, retries: number): void {
+  private glideTo(target: HTMLElement, duration: number, retries: number): void {
     const lenis = this.lenis;
     if (!lenis) {
       return;
     }
     window.clearTimeout(this.glideTimer);
-    lenis.scrollTo(target, { offset, duration });
+    lenis.scrollTo(target, { duration });
 
     const check = (): void => {
       if (lenis.isScrolling) {
         this.glideTimer = window.setTimeout(check, 150);
         return;
       }
-      const miss = Math.abs(target.getBoundingClientRect().top + offset);
+      const miss = Math.abs(target.getBoundingClientRect().top);
       if (miss > 4 && retries > 0) {
-        this.glideTo(target, offset, 0.6, retries - 1);
+        this.glideTo(target, 0.6, retries - 1);
       }
     };
     this.glideTimer = window.setTimeout(check, duration * 1000 + 200);
