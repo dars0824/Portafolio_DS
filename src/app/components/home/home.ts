@@ -11,7 +11,6 @@ import {
 
 import { prefersReducedMotion } from '../../core/gsap';
 import { SectionStateService } from '../../core/section-state.service';
-import { SectionRailComponent } from '../../layout/section-rail/section-rail';
 import { ContactComponent } from '../contact/contact';
 import { CybersecurityComponent } from '../cybersecurity/cybersecurity';
 import { EducationComponent } from '../education/education';
@@ -25,7 +24,6 @@ import { SkillsComponent } from '../skills/skills';
   selector: 'app-home',
   imports: [
     HeroComponent,
-    SectionRailComponent,
     SkillsComponent,
     EducationComponent,
     ExperienceComponent,

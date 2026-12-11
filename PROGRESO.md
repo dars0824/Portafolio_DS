@@ -184,3 +184,25 @@ Pediste que el video del inicio **no** esté en bucle y que, como en Core Dental
 - El menú superior y la navegación por puntos ya compartían un solo observador (`SectionStateService`, Paso 3).
 - Con reduced-motion no se oculta ni se mueve nada; la línea de tiempo se muestra completa.
 - Verificado en el navegador: las tarjetas de Habilidades bajo el borde empiezan ocultas y aparecen en cascada al hacer scroll; la línea de Educación llega a 1 al pasarla; la foto de Experiencia se desplaza.
+
+## Pedido aparte · Menú lateral tipo Dock
+
+Pediste cambiar el menú por un menú lateral integrado a la barra de scroll, con aumento al pasar el mouse como el Dock de macOS y un panel que se despliega al hacer clic. Esto reemplaza dos decisiones anteriores: el menú superior (Paso 7 decía mantenerlo) y la navegación por puntos del Paso 3. Se hizo porque lo pediste tú.
+
+**Hecho**
+- Nuevo `SideNavComponent` (`layout/side-nav/`), global en `app.html`. Se borraron `layout/menu` y `layout/section-rail`.
+- Cerrado (escritorio): una columna de íconos de vidrio a la derecha, centrada en la pantalla, uno por sección (íconos propios en `nav-icons.ts`). Arriba, el botón de menú.
+  - Al mover el mouse, el ícono bajo el cursor crece hasta 1.55× y sus vecinos menos, con caída suave como el Dock. La columna se abre lo mismo que crecen, sin que los íconos se encimen. A la izquierda aparece el nombre en un globo (con el tamaño compensado para que no crezca).
+  - La sección activa lleva un punto a la derecha (como las apps abiertas en el Dock) y su nombre se ve mientras haces scroll; se atenúa tras 2.5 s quieto.
+  - En la Zona Ciberseguridad y Redes GPON un anillo alrededor del ícono muestra el avance del video, como antes.
+- Abierto (clic en el botón de menú): el panel se ensancha a 17 rem con "Darwin Sosa", la línea "Soporte TI · Redes · Ciberseguridad" y cada sección con ícono y nombre completo. Al elegir una sección va hacia ella y se cierra. Escape o un clic fuera también lo cierran.
+- Celular: solo el botón redondo arriba a la derecha; el panel se abre encima del contenido.
+- Accesibilidad:
+  - El botón tiene `aria-expanded` y `aria-controls`; al abrir, el foco va a la sección activa y Escape lo devuelve al botón.
+  - Cada sección es un botón con su nombre como texto y `aria-current` en la activa.
+  - Con reduced-motion no hay aumento ni transiciones.
+- Al no haber barra superior, el desplazamiento a cada sección ya no descuenta su alto (`--menu-height` se eliminó).
+- El presupuesto de estilos por componente pasó de 4 a 6 kB de aviso, porque el CSS del menú pesa 5 kB; el error sigue en 8 kB.
+- Verificado en el navegador:
+  - 1440×900: aumento y globo con "Educación"; el panel abierto lleva a Proyectos y se cierra.
+  - 375×812: botón y panel.

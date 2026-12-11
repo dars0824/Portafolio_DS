@@ -1,0 +1,329 @@
+:host {
+  --size: clamp(2.1rem, 5vh, 2.6rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  top: 50%;
+  right: 0.85rem;
+  z-index: 120;
+  transform: translateY(-50%);
+  color: var(--text-main);
+}
+
+.dock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  width: calc(var(--size) + 0.9rem);
+  padding: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.3rem;
+  background: rgba(11, 15, 25, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: width 380ms var(--ease), border-radius 380ms var(--ease), background-color 380ms ease;
+}
+
+/* ---------- Cabecera: marca + botón de menú ---------- */
+
+.dock__head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: 100%;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dock__brand {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.dock__brand-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.dock__brand-role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.dock__toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.dock__toggle:hover {
+  background: rgba(0, 255, 198, 0.12);
+  border-color: rgba(0, 255, 198, 0.4);
+}
+
+.dock__toggle svg,
+.dock__icon > svg:first-child {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Íconos ---------- */
+
+.dock__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  padding: var(--grow, 0px) 0;
+  list-style: none;
+  transition: padding 140ms ease-out;
+}
+
+.dock__item {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.dock__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  border-radius: 30%;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  cursor: pointer;
+  /* --mag y --shift los escribe el efecto Dock al mover el mouse. */
+  transform: translateY(var(--shift, 0px)) scale(var(--mag, 1));
+  transform-origin: right center;
+  transition: transform 140ms ease-out, color 200ms ease;
+}
+
+.dock__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 30%;
+  background: linear-gradient(145deg, rgba(0, 212, 255, 0.14), rgba(123, 97, 255, 0.12));
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dock__btn:hover,
+.dock__btn:focus-visible,
+.dock__btn.is-active {
+  color: var(--text-main);
+}
+
+.dock__btn:hover .dock__icon {
+  border-color: rgba(0, 255, 198, 0.4);
+}
+
+.dock__btn.is-active .dock__icon {
+  border-color: rgba(0, 255, 198, 0.55);
+  background: linear-gradient(145deg, rgba(0, 212, 255, 0.26), rgba(0, 255, 198, 0.16));
+  box-shadow: 0 0 16px rgba(0, 255, 198, 0.28);
+}
+
+/* Punto de "abierta", como en el Dock. */
+.dock__btn.is-active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -0.32rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cyber-cyan);
+  transform: translateY(-50%);
+}
+
+.dock__btn:focus-visible,
+.dock__toggle:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: 3px;
+}
+
+/* Anillo de avance de las secuencias de video. */
+.dock__ring {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.dock__ring circle {
+  fill: none;
+  stroke: var(--cyber-cyan);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* ---------- Nombre: globo a la izquierda cuando está cerrado ---------- */
+
+.dock__label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.85rem);
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.55rem;
+  background: rgba(20, 26, 40, 0.88);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  /* Se compensa el aumento del ícono para que el texto no crezca. */
+  transform: translate(6px, -50%) scale(calc(1 / var(--mag, 1)));
+  transform-origin: right center;
+  transition: opacity 200ms ease, transform 200ms var(--ease);
+}
+
+.dock__btn:hover .dock__label,
+.dock__btn:focus-visible .dock__label,
+:host(.is-awake) .dock__btn.is-active .dock__label {
+  opacity: 1;
+  transform: translate(0, -50%) scale(calc(1 / var(--mag, 1)));
+}
+
+/* ---------- Abierto: panel lateral ---------- */
+
+:host(.is-open) .dock {
+  width: 17rem;
+  border-radius: 1.1rem;
+  background: rgba(11, 15, 25, 0.86);
+}
+
+:host(.is-open) .dock__brand {
+  display: block;
+  animation: dock-fade 380ms var(--ease) both;
+}
+
+:host(.is-open) .dock__btn {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border-radius: 0.8rem;
+  transform: none;
+  flex-direction: row;
+}
+
+:host(.is-open) .dock__btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:host(.is-open) .dock__btn.is-active::after {
+  right: 0.6rem;
+}
+
+:host(.is-open) .dock__label {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.9rem;
+  opacity: 1;
+  transform: none;
+  animation: dock-fade 380ms var(--ease) both;
+}
+
+@keyframes dock-fade {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Celular: solo el botón; el panel se abre encima ---------- */
+
+@media (max-width: 767px) {
+  :host {
+    --size: 2.6rem;
+    top: 0.75rem;
+    right: 0.75rem;
+    transform: none;
+  }
+
+  :host(:not(.is-open)) .dock {
+    padding: 0.3rem;
+  }
+
+  :host(:not(.is-open)) .dock__head {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  :host(:not(.is-open)) .dock__list {
+    display: none;
+  }
+
+  :host(.is-open) .dock {
+    width: min(17rem, calc(100vw - 1.5rem));
+    max-height: calc(100svh - 1.5rem);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock__list,
+  .dock__btn,
+  .dock__icon,
+  .dock__label,
+  .dock__ring circle {
+    transition: none;
+  }
+
+  :host(.is-open) .dock__brand,
+  :host(.is-open) .dock__label {
+    animation: none;
+  }
+}

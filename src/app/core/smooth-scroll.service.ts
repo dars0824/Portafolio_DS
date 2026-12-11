@@ -46,7 +46,7 @@ export class SmoothScrollService {
       return;
     }
 
-    const offset = sectionId === 'home' ? 0 : -this.menuHeight();
+    const offset = 0;
 
     if (this.lenis) {
       this.glideTo(target, offset, 1.2, 4);
@@ -89,11 +89,5 @@ export class SmoothScrollService {
       return;
     }
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }
-
-  private menuHeight(): number {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue('--menu-height');
-    const parsed = Number.parseFloat(raw);
-    return Number.isFinite(parsed) ? parsed + 12 : 96;
   }
 }

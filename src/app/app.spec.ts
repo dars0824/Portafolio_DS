@@ -22,7 +22,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-menu')).toBeTruthy();
+    expect(compiled.querySelector('app-side-nav')).toBeTruthy();
     expect(compiled.querySelector('app-footer')).toBeTruthy();
     expect(compiled.querySelector('app-anprinci')).toBeNull();
   });

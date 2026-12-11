@@ -11,11 +11,11 @@ import { RouterOutlet } from '@angular/router';
 
 import { FooterComponent } from './components/footer/footer';
 import { SmoothScrollService } from './core/smooth-scroll.service';
-import { MenuComponent } from './layout/menu/menu';
+import { SideNavComponent } from './layout/side-nav/side-nav';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MenuComponent, FooterComponent],
+  imports: [RouterOutlet, SideNavComponent, FooterComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush
