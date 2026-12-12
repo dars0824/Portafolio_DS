@@ -1,60 +1,39 @@
-<section id="home" data-menu-section class="home hero-section">
-  <div class="home__layout">
-    <div class="home__top">
-      <div class="home__intro">
-        <p class="home__kicker">Futuro Ingeniero en Ciberseguridad |
-          Programador Frontend por Pasion
-        </p>
-        <h1 class="home__name">Darwin Alfonso Sosa Santana</h1>
-        <p class="home__intro-text">
-          Tecnico orientado a soporte Tecnico de TIC, redes y ciberseguridad con
-          experiencia
-          en operacion presencial y remota.
-        </p>
-      </div>
+<section id="home" data-menu-section class="home-section">
+  <app-hero></app-hero>
 
-      <div class="home__visual">
-        <div class="home__portrait">
-          <div class="home__portrait-scan"></div>
-          <div class="home__portrait-core" role="img"
-            aria-label="Foto personal"></div>
-        </div>
+  <div class="home about">
+    <div class="about__visual">
+      <div class="home__portrait">
+        <div class="home__portrait-core" role="img" aria-label="Foto de Darwin Sosa"></div>
       </div>
     </div>
 
     <div class="home__copy">
+      <p class="home__kicker">Sobre mí</p>
       <h2 class="home__headline">
-        Soporte tecnico, redes y <span>ciberseguridad</span>
+        Soporte técnico, redes y <span>ciberseguridad</span>
       </h2>
       <p class="home__description">
-        Estudiante de ITLA con experiencia como soporte técnico, disponibilidad
-        de
-        tiempo completo y enfoque en
-        administracion de sistemas, Microsoft 365, conectividad y continuidad
-        operativa.
+        Estudiante de ITLA con experiencia como soporte técnico, disponibilidad de tiempo completo y
+        enfoque en administración de sistemas, Microsoft 365, conectividad y continuidad operativa.
       </p>
       <div class="home__meta" aria-label="Resumen profesional">
-        <span>Idiomas: Ingles (B2), Español (Nativo)</span>
+        <span>Idiomas: Inglés (B2), Español (Nativo)</span>
       </div>
 
-      <div class="home__terminal" aria-label="Terminal simulada">
-        <span class="home__prompt">root@portfolio:~$</span>
+      <div #terminal class="home__terminal" aria-label="Terminal simulada">
+        <span class="home__prompt">root&#64;portfolio:~$</span>
         <span class="home__command">{{ typedCommand() }}</span>
         <span class="home__cursor"></span>
-      </div>
-
-      <div class="home__actions">
-        <button type="button" (click)="scrollToSection('experience')">Ver
-          Experiencia</button>
-        <button type="button" (click)="scrollToSection('contact')">Abrir
-          Contacto</button>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Cada sección se dibuja escalonada tras la carga (cada 400 ms) o al entrar en pantalla, lo que
+     ocurra primero: dibujarla justo al llegar a ella congelaba el scroll 100-180 ms. -->
 <section id="skills" data-menu-section class="section-slot">
-  @defer (on viewport; prefetch on idle) {
+  @defer (on viewport; on timer(2000ms); prefetch on idle) {
   <app-skills></app-skills>
   } @placeholder {
   <div class="section-slot__placeholder">Cargando habilidades...</div>
@@ -62,15 +41,15 @@
 </section>
 
 <section id="education" data-menu-section class="section-slot">
-  @defer (on viewport; prefetch on idle) {
+  @defer (on viewport; on timer(2400ms); prefetch on idle) {
   <app-education></app-education>
   } @placeholder {
-  <div class="section-slot__placeholder">Cargando Educacion...</div>
+  <div class="section-slot__placeholder">Cargando Educación...</div>
   }
 </section>
 
 <section id="experience" data-menu-section class="section-slot">
-  @defer (on viewport; prefetch on idle) {
+  @defer (on viewport; on timer(2800ms); prefetch on idle) {
   <app-experience></app-experience>
   } @placeholder {
   <div class="section-slot__placeholder">Cargando Experiencia...</div>
@@ -78,7 +57,7 @@
 </section>
 
 <section id="projects" data-menu-section class="section-slot">
-  @defer (on viewport; prefetch on idle) {
+  @defer (on viewport; on timer(3200ms); prefetch on idle) {
   <app-projects></app-projects>
   } @placeholder {
   <div class="section-slot__placeholder">Cargando Proyectos...</div>
@@ -86,17 +65,27 @@
 </section>
 
 <section id="contact" data-menu-section class="section-slot">
-  @defer (on viewport; prefetch on idle) {
+  @defer (on viewport; on timer(3600ms); prefetch on idle) {
   <app-contact></app-contact>
   } @placeholder {
   <div class="section-slot__placeholder">Cargando Contacto...</div>
   }
 </section>
 
-<section id="cybersecurity" data-menu-section class="section-slot">
-  @defer (on viewport; prefetch on idle) {
+<section id="cybersecurity" data-menu-section class="section-full">
+  @defer (on viewport; on timer(4000ms); prefetch on idle) {
   <app-cybersecurity></app-cybersecurity>
   } @placeholder {
   <div class="section-slot__placeholder">Cargando zona ciberseguridad...</div>
   }
 </section>
+
+<section id="gpon" data-menu-section class="section-full">
+  @defer (on viewport; on timer(4400ms); prefetch on idle) {
+  <app-gpon></app-gpon>
+  } @placeholder {
+  <div class="section-slot__placeholder">Cargando redes GPON...</div>
+  }
+</section>
+
+

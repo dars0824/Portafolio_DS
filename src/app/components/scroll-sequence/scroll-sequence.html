@@ -1,0 +1,43 @@
+<div
+  #track
+  class="seq__track"
+  [attr.data-pinned-track]="staticMode() ? null : ''"
+  [style.height]="staticMode() ? null : trackHeight()">
+  <div #stage class="seq__stage">
+    <img
+      class="seq__poster"
+      [ngSrc]="staticMode() ? source().posterLast : source().posterFirst"
+      alt=""
+      fill
+      [priority]="priority()" />
+
+    @if (!staticMode()) {
+    <!-- Opaco: se muestra cuando dibujó su primer cuadro; mientras, se ve el póster. -->
+    <canvas #canvas class="seq__canvas" role="img" [attr.aria-label]="ariaLabel()"></canvas>
+    }
+
+    <div class="seq__shade" aria-hidden="true"></div>
+
+    <div class="seq__layer">
+      <div class="seq__content">
+        <ng-content />
+      </div>
+
+      @if (!staticMode() && captions().length) {
+      <div class="seq__captions">
+        @for (caption of captions(); track caption.text) {
+        <p class="seq__caption" aria-hidden="true">{{ caption.text }}</p>
+        }
+      </div>
+      }
+    </div>
+  </div>
+
+  @if (staticMode() && captions().length) {
+  <ul class="seq__static-list">
+    @for (caption of captions(); track caption.text) {
+    <li>{{ caption.text }}</li>
+    }
+  </ul>
+  }
+</div>

@@ -4,7 +4,7 @@
     <h2>Arquitectura, producto y seguridad en una sola entrega</h2>
   </header>
 
-  <div class="projects-grid">
+  <div class="projects-grid" appReveal>
     @for (project of projects; track project.title) {
     <article class="project-card">
       <div class="project-card__body">
@@ -20,8 +20,15 @@
         </ul>
 
         <div class="project-card__actions">
-          <a [href]="project.github" target="_blank" rel="noopener">GitHub</a>
+          @for (link of project.links; track link.href) {
+          <a [href]="link.href" target="_blank" rel="noopener"
+            [attr.aria-label]="link.ariaLabel">{{ link.label }}</a>
+          }
         </div>
+
+        @if (project.note) {
+        <p class="project-card__note">{{ project.note }}</p>
+        }
       </div>
     </article>
     }

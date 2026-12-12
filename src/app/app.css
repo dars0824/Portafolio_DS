@@ -7,7 +7,8 @@
   position: relative;
   min-height: 100vh;
   background: transparent;
-  overflow-x: hidden;
+  /* clip y no hidden: hidden rompe position: sticky de las secuencias. */
+  overflow-x: clip;
 }
 
 .app-shell__backdrop {
@@ -36,22 +37,19 @@
   max-width: 640px;
   max-height: 640px;
   border-radius: 999px;
-  filter: blur(80px);
-  animation: drift 11s ease-in-out infinite alternate;
-  mix-blend-mode: screen;
 }
 
 .app-shell__aurora--a {
   top: -12%;
   left: -8%;
-  background: rgba(0, 212, 255, 0.24);
+  /* Degradado radial fijo en lugar de blur(80px) animado: mismo brillo sin repintar en cada cuadro. */
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent 68%);
 }
 
 .app-shell__aurora--b {
   right: -11%;
   bottom: -18%;
-  background: rgba(0, 255, 198, 0.18);
-  animation-delay: 2.1s;
+  background: radial-gradient(circle, rgba(0, 255, 198, 0.15), transparent 68%);
 }
 
 .app-shell__noise {
@@ -60,14 +58,12 @@
   background-image: radial-gradient(rgba(230, 241, 255, 0.14) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
   opacity: 0.08;
-  mix-blend-mode: lighten;
 }
 
 .app-main {
   position: relative;
   z-index: 2;
   min-height: 100vh;
-  padding-top: calc(var(--menu-height, 96px) + 1rem);
 }
 
 .app-content {
@@ -114,25 +110,8 @@
   transform: translateY(-2px) scale(0.96);
 }
 
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(0, -24px, 0) scale(1.06);
-  }
-}
-
-@media (max-width: 960px) {
-  .app-main {
-    padding-top: calc(var(--menu-height, 172px) + 0.9rem);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .app-spline-hero {
-    transform: none;
-    opacity: 1;
+  .app-scroll-top {
+    transition: none;
   }
 }

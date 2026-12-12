@@ -1,0 +1,132 @@
+:host {
+  display: block;
+}
+
+.hero__intro {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding-bottom: clamp(2rem, 8vh, 5rem);
+  display: grid;
+  gap: 0.9rem;
+  will-change: opacity, transform;
+}
+
+.hero__intro > * {
+  max-width: 40rem;
+}
+
+.hero__kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.78rem;
+  color: var(--neon-blue);
+}
+
+.hero__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.hero__name-visual {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+}
+
+.hero__word {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero__char {
+  display: inline-block;
+}
+
+.hero__role {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.72rem;
+  margin-top: 0.4rem;
+}
+
+.hero__button {
+  border-radius: 0.82rem;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid rgba(0, 255, 198, 0.45);
+  background: rgba(11, 15, 25, 0.55);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 240ms ease, border-color 240ms ease;
+}
+
+.hero__button--primary {
+  background: linear-gradient(120deg, rgba(0, 212, 255, 0.3), rgba(0, 255, 198, 0.24));
+}
+
+.hero__button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 255, 198, 0.9);
+}
+
+.hero__button:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: 3px;
+}
+
+.hero__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.hero__hint span {
+  display: block;
+  width: 1px;
+  height: 1.6rem;
+  background: linear-gradient(var(--cyber-cyan), transparent);
+  animation: hint 1.6s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes hint {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1300px) {
+  .hero__intro {
+    width: min(1180px, calc(100% - 6rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__hint span {
+    animation: none;
+  }
+}

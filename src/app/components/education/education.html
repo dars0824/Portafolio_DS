@@ -1,13 +1,19 @@
 <div class="content-block timeline">
   <header class="content-block__header">
-    <p>Educacion</p>
-    <h2>Formacion y certificaciones</h2>
+    <p>Educación</p>
+    <h2>Formación y certificaciones</h2>
   </header>
 
-  <ol #timelineList class="timeline__list">
-    @for (entry of timelineToShow; track entry.program) {
+  <div class="timeline__body">
+  <div #rail class="timeline__rail" aria-hidden="true">
+    <span class="timeline__fill"></span>
+    <span class="timeline__head"></span>
+  </div>
+
+  <ol #timelineList class="timeline__list" appReveal>
+    @for (entry of timelineToShow(); track entry.program) {
     <li class="timeline__item">
-      <span class="timeline__dot"></span>
+      <span class="timeline__dot" aria-hidden="true"></span>
       <article>
         <p class="timeline__period">{{ entry.period }}</p>
         <h3>{{ entry.program }}</h3>
@@ -45,7 +51,7 @@
             <img
               class="timeline__credential-preview"
               [src]="credentialPreviewSrc(credential)"
-              [alt]="credential.alt"
+              alt=""
               loading="lazy"
               decoding="async" />
             }
@@ -58,9 +64,10 @@
     </li>
     }
   </ol>
+  </div>
 
   <div class="timeline__footer">
-    @if (!showAll && timeline.length > 5) {
+    @if (!showAll() && timeline.length > 5) {
     <div class="timeline__fade" aria-hidden="true"></div>
     }
     @if (timeline.length > 5) {
@@ -68,8 +75,8 @@
       class="timeline__toggle"
       type="button"
       (click)="toggleShowAll()"
-      aria-expanded="{{ showAll }}">
-      {{ showAll ? 'Mostrar menos' : 'Mostrar más' }}
+      [attr.aria-expanded]="showAll()">
+      {{ showAll() ? 'Mostrar menos' : 'Mostrar más' }}
     </button>
     }
   </div>

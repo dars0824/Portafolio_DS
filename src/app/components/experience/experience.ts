@@ -1,14 +1,15 @@
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
-  OnDestroy,
-  QueryList,
-  ViewChildren
+  NgZone,
+  afterNextRender,
+  inject
 } from '@angular/core';
-import SimpleParallax from 'simple-parallax-js/vanilla';
-import { ScrollSpyDirective } from '../../directives/scroll-spy.directive';
+import { NgOptimizedImage } from '@angular/common';
+import { ScrollTrigger, gsap, prefersReducedMotion } from '../../core/gsap';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 interface ExperienceLink {
   label: string;
@@ -30,24 +31,27 @@ interface ExperienceItem {
 
 @Component({
   selector: 'app-experience',
-  standalone: true,
-  imports: [ScrollSpyDirective],
+  imports: [NgOptimizedImage, RevealDirective],
   templateUrl: './experience.html',
   styleUrl: './experience.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ExperienceComponent implements AfterViewInit, OnDestroy {
-  @ViewChildren('parallaxImage', { read: ElementRef })
-  private parallaxImageRefs!: QueryList<ElementRef<HTMLImageElement>>;
+export class ExperienceComponent {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly zone = inject(NgZone);
+  private parallax: gsap.core.Tween[] = [];
 
-  private parallaxInstances: Array<InstanceType<typeof SimpleParallax>> = [];
+  constructor() {
+    afterNextRender(() => this.initializeParallax());
+    inject(DestroyRef).onDestroy(() => this.parallax.forEach((tween) => tween.kill()));
+  }
 
   protected readonly experience: ExperienceItem[] = [
     {
       role: 'Técnico de soporte informático',
       company: 'RAMVAR Computadoras SRL',
       companyWebsite: 'https://www.ramvar.com/',
-      companyLogo: '/shared/fotos/logo-ramvar.png',
+      companyLogo: '/img/logo-ramvar.webp',
       period: 'Septiembre 2026 - Presente',
       location: 'Av. Núñez de Càceres, Santo Domingo, República Dominicana (Presencial)',
       impact:
@@ -63,7 +67,7 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
         'Soporte remoto',
         'Soporte a domicilio'
       ],
-      imageSrc: '/shared/fotos/logo-ramvar.png'
+      imageSrc: '/img/logo-ramvar.webp'
     },
     {
       role: 'Auxiliar de sistemas',
@@ -104,39 +108,36 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
         'Conflict Resolution',
         'IP Cameras'
       ],
-      imageSrc: '/shared/fotos/Serenade.jpg'
+      imageSrc: '/img/serenade.webp'
     }
   ];
 
-  ngAfterViewInit(): void {
-    this.initializeParallax();
-    this.parallaxImageRefs.changes.subscribe(() => this.initializeParallax());
-  }
-
-  ngOnDestroy(): void {
-    this.parallaxInstances.forEach((instance) => instance.destroy());
-    this.parallaxInstances = [];
-  }
-
+  /** Parallax leve de las fotos: la imagen, un poco ampliada, se desplaza dentro de su marco. */
   private initializeParallax(): void {
-    this.parallaxInstances.forEach((instance) => instance.destroy());
-    this.parallaxInstances = [];
-
-    if (!this.parallaxImageRefs?.length) {
+    if (prefersReducedMotion()) {
       return;
     }
 
-    this.parallaxImageRefs.toArray().forEach((imageRef) => {
-      const image = imageRef.nativeElement;
-      this.parallaxInstances.push(
-        new SimpleParallax(image, {
-          delay: 0.6,
-          scale: 1.15,
-          transition: 'cubic-bezier(0,0,0,1)'
-        })
+    this.zone.runOutsideAngular(() => {
+      const images = this.host.querySelectorAll<HTMLImageElement>('.experience-card__image');
+      this.parallax = Array.from(images, (image) =>
+        gsap.fromTo(
+          image,
+          { yPercent: -5, scale: 1.12 },
+          {
+            yPercent: 5,
+            scale: 1.12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: image.parentElement ?? image,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6
+            }
+          }
+        )
       );
+      ScrollTrigger.refresh();
     });
   }
 }
-
-

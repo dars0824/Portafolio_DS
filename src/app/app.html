@@ -1,4 +1,4 @@
-﻿<div class="app-shell">
+<div class="app-shell">
   <div class="app-shell__backdrop" aria-hidden="true">
     <div class="app-shell__grid"></div>
     <div class="app-shell__aurora app-shell__aurora--a"></div>
@@ -6,11 +6,8 @@
     <div class="app-shell__noise"></div>
   </div>
 
-  @if (!introDone()) {
-  <app-anprinci (finished)="completeIntro()"></app-anprinci>
-  } @else {
   <div class="app-content">
-    <app-menu></app-menu>
+    <app-side-nav></app-side-nav>
     <main class="app-main">
       <router-outlet></router-outlet>
     </main>
@@ -22,9 +19,9 @@
       (click)="scrollToTop()"
       [style.opacity]="scrollButtonOpacity()"
       [style.pointer-events]="scrollButtonOpacity() > 0 ? 'auto' : 'none'"
+      [attr.tabindex]="scrollButtonOpacity() > 0 ? null : -1"
       aria-label="Subir al inicio">
       Subir
     </button>
   </div>
-  }
 </div>

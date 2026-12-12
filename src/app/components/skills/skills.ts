@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 interface SkillCard {
   name: string;
@@ -9,8 +10,7 @@ interface SkillCard {
 
 @Component({
   selector: 'app-skills',
-  standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './skills.html',
   styleUrl: './skills.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -21,37 +21,37 @@ export class SkillsComponent {
       name: 'Soporte al Usuario',
       level: 92,
       domain: 'Mesa de Ayuda',
-      note: 'Atencion y resolucion de incidencias tecnicas para usuarios finales.'
+      note: 'Atención y resolución de incidencias técnicas para usuarios finales.'
     },
     {
       name: 'Windows Server',
       level: 82,
-      domain: 'Administracion de Sistemas',
-      note: 'Gestion operativa de servicios, cuentas y continuidad de plataforma.'
+      domain: 'Administración de Sistemas',
+      note: 'Gestión operativa de servicios, cuentas y continuidad de plataforma.'
     },
     {
       name: 'Active Directory',
       level: 78,
       domain: 'Infraestructura',
-      note: 'Soporte en administracion de usuarios, grupos y estructura organizativa.'
+      note: 'Soporte en administración de usuarios, grupos y estructura organizativa.'
     },
     {
       name: 'Microsoft 365',
       level: 88,
       domain: 'Productividad Empresarial',
-      note: 'Administracion de Microsoft Admin 365 y soporte sobre herramientas Office.'
+      note: 'Administración de Microsoft Admin 365 y soporte sobre herramientas Office.'
     },
     {
       name: 'Networking',
       level: 89,
       domain: 'Redes',
-      note: 'Rastreo de tomas de datos, configuracion basica y soporte de conectividad.'
+      note: 'Rastreo de tomas de datos, configuración básica y soporte de conectividad.'
     },
     {
       name: 'Cableado Estructurado',
       level: 84,
       domain: 'Soporte de Campo',
-      note: 'Desarrollo de RJ45, jacks y conectores de fibra optica.'
+      note: 'Desarrollo de RJ45, jacks y conectores de fibra óptica.'
     },
     {
       name: 'Cybersecurity',
@@ -62,20 +62,20 @@ export class SkillsComponent {
     {
       name: 'CCTV y Monitoreo',
       level: 80,
-      domain: 'Seguridad Fisica/TI',
-      note: 'Seguimiento de camaras IP, CCTV monitoring y soporte de instalacion.'
+      domain: 'Seguridad Física/TI',
+      note: 'Seguimiento de cámaras IP, CCTV monitoring y soporte de instalación.'
     },
     {
       name: 'Mantenimiento Preventivo',
       level: 86,
       domain: 'Hardware y Operaciones',
-      note: 'Revision tecnica preventiva para equipos informaticos e impresoras.'
+      note: 'Revisión técnica preventiva para equipos informáticos e impresoras.'
     },
     {
-      name: 'Ingles B1',
+      name: 'Inglés B1',
       level: 75,
-      domain: 'Comunicacion',
-      note: 'Comprension y comunicacion tecnica intermedia en entornos de trabajo.'
+      domain: 'Comunicación',
+      note: 'Comprensión y comunicación técnica intermedia en entornos de trabajo.'
     }
   ];
 }

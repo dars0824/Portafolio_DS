@@ -1,0 +1,56 @@
+<nav class="dock" aria-label="Navegación principal">
+  <div class="dock__head">
+    <p class="dock__brand" [attr.aria-hidden]="open() ? null : 'true'">
+      <span class="dock__brand-name">Darwin Sosa</span>
+      <span class="dock__brand-role">Soporte TI · Redes · Ciberseguridad</span>
+    </p>
+    <button
+      #toggleBtn
+      type="button"
+      class="dock__toggle"
+      aria-controls="dock-sections"
+      [attr.aria-expanded]="open()"
+      [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggle()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        @for (d of open() ? icons['close'] : icons['menu']; track $index) {
+        <path [attr.d]="d" />
+        }
+      </svg>
+    </button>
+  </div>
+
+  <ol #list id="dock-sections" class="dock__list">
+    @for (section of sections; track section.id) {
+    <li class="dock__item">
+      <button
+        type="button"
+        class="dock__btn"
+        [class.is-active]="state.active() === section.id"
+        [attr.aria-current]="state.active() === section.id ? 'true' : null"
+        (click)="go(section.id)">
+        <span class="dock__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            @for (d of icons[section.id]; track $index) {
+            <path [attr.d]="d" />
+            }
+          </svg>
+          <svg class="dock__ring" viewBox="0 0 48 48">
+            <rect
+              [attr.data-ring-for]="section.id"
+              x="1"
+              y="1"
+              width="46"
+              height="46"
+              rx="16"
+              pathLength="100"
+              stroke-dasharray="100"
+              stroke-dashoffset="100" />
+          </svg>
+        </span>
+        <span class="dock__label">{{ section.label }}</span>
+      </button>
+    </li>
+    }
+  </ol>
+</nav>

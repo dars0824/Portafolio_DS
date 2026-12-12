@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CV_FILE_URL } from '../../shared/photo-assets';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 interface ContactChannel {
   label: string;
@@ -10,8 +11,7 @@ interface ContactChannel {
 
 @Component({
   selector: 'app-contact',
-  standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -34,7 +34,7 @@ export class ContactComponent {
       label: 'GitHub',
       value: 'github.com/dars0824',
       href: 'https://github.com/dars0824',
-      hint: 'Repositorios, practicas y proyectos.'
+      hint: 'Repositorios, prácticas y proyectos.'
     },
    /* {
       label: 'Aldaba',
