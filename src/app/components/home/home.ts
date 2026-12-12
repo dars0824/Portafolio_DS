@@ -1,9 +1,9 @@
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
-  OnDestroy,
+  afterNextRender,
   computed,
   inject,
   signal,
@@ -37,7 +37,7 @@ import { SkillsComponent } from '../skills/skills';
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class HomeComponent implements AfterViewInit, OnDestroy {
+export class HomeComponent {
   private readonly sectionState = inject(SectionStateService);
 
   protected readonly terminalLines: string[] = [
@@ -56,7 +56,19 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private visible = false;
   private visibilityObserver?: IntersectionObserver;
 
-  ngAfterViewInit(): void {
+  constructor() {
+    // Solo en el navegador: en el prerender del build no hay `document` ni observadores.
+    afterNextRender(() => this.start());
+    inject(DestroyRef).onDestroy(() => {
+      this.sectionState.disconnect();
+      this.visibilityObserver?.disconnect();
+      if (this.timeoutId !== undefined) {
+        window.clearTimeout(this.timeoutId);
+      }
+    });
+  }
+
+  private start(): void {
     this.sectionState.observe();
 
     if (prefersReducedMotion()) {
@@ -76,12 +88,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       }
     });
     this.visibilityObserver.observe(terminal);
-  }
-
-  ngOnDestroy(): void {
-    this.sectionState.disconnect();
-    this.visibilityObserver?.disconnect();
-    window.clearTimeout(this.timeoutId);
   }
 
   private schedule(delayMs: number): void {

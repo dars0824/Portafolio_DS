@@ -350,3 +350,35 @@ Accesibilidad 100 se midió después de corregir los dos fallos; las otras colum
 - `npm run build` genera la versión de producción en `dist/Portafolio/browser`. Esa es la que se sube a Cloudflare Pages.
 - `npm run frames` regenera los cuadros WebP de las secuencias a partir de `shared/videos`.
 - `npm test` corre las pruebas.
+
+## Paso 8 (parte 4): prerender y título
+
+**Pedido:** prerenderizar para bajar el LCP en celular. Además, el título de la pestaña vuelve a ser solo "Darwin Sosa".
+
+**Hecho:**
+- Se instalaron `@angular/ssr` y `@angular/platform-server` en la misma versión que el resto (21.1.5). Hubo que fijar `@angular/router@21.1.5` porque npm intentaba subirlo a 21.2.
+- `angular.json`: `"server": "src/main.server.ts"` y `"outputMode": "static"`. Archivos nuevos: `main.server.ts`, `app.config.server.ts` y `app.routes.server.ts` (todas las rutas en `RenderMode.Prerender`).
+- `app.config.ts`: `provideClientHydration(withEventReplay())`. Angular reutiliza el HTML prerenderizado y reproduce los clics hechos antes de que cargue el JavaScript.
+- Código preparado para correr fuera del navegador:
+  - `HomeComponent` pasó de `ngAfterViewInit`/`ngOnDestroy` a `afterNextRender` + `DestroyRef`.
+  - `SectionStateService.disconnect()` ya no llama a `window` si no hay temporizador.
+  - El resto ya usaba `afterNextRender`.
+- La salida sigue en `dist/Portafolio/browser`, con `index.html` prerenderizado (más `index.csr.html` de respaldo). No hace falta servidor y Cloudflare Pages no cambia.
+- Se probó arrancar Angular después del primer pintado. Juntaba todo el trabajo en una tarea larga (TBT 675 ms) y no adelantaba el pintado, así que se descartó.
+- `<title>` vuelve a "Darwin Sosa". La descripción para compartir (`og:title`) no se tocó.
+
+**Lighthouse (mediana de 3 corridas):**
+
+| | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Móvil sin prerender | 72 | 100 | 100 | 100 | 6.0 s | 110 ms | 0.002 |
+| Móvil con prerender | 81 | 100 | 100 | 100 | 3.1 s | 349 ms | 0 |
+| Escritorio sin prerender | 97 | 100 | 100 | 100 | 1.2 s | 26 ms | 0.002 |
+| Escritorio con prerender | 99 | 100 | 100 | 100 | 0.9 s | 19 ms | 0.003 |
+
+- El LCP móvil sigue por encima de la meta de 2.5 s. Ahora el texto llega en el HTML, pero el primer pintado espera a que se ejecuten los scripts. Lighthouse simula una CPU 4× más lenta y por eso cuenta 2.6 s de "render delay". En un navegador sin limitar, el primer pintado y el LCP llegan a 0.58 s.
+- Lo que queda pesado es GSAP + Angular (chunk de 283 KB).
+- El TBT subió por la hidratación.
+- Scroll con GPU real después del cambio: 1 % de cuadros lentos.
+
+**Nota:** después de este cambio hay que reiniciar `npm start` si estaba corriendo, porque cambió `angular.json`.

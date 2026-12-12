@@ -89,6 +89,10 @@ npm run build
 
 Los archivos compilados quedan en `dist/Portafolio/browser`.
 
+La página se **prerenderiza** en el build (`@angular/ssr` con `outputMode: "static"`). `index.html` sale con el texto ya escrito y Angular lo hidrata en el navegador. No hace falta servidor: Cloudflare Pages sigue sirviendo los archivos de esa carpeta.
+
+El código que usa `window`, `document` u observadores tiene que ir dentro de `afterNextRender`, porque en el prerender no existen.
+
 ## 🧪 Pruebas
 
 ```bash

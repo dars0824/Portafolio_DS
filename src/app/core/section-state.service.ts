@@ -60,7 +60,11 @@ export class SectionStateService {
     this.triggers.forEach((trigger) => trigger.kill());
     this.triggers = [];
     this.resizeObserver?.disconnect();
-    window.clearTimeout(this.refreshTimer);
+    // Puede llamarse al cerrar el prerender del build, donde no existe `window`.
+    if (this.refreshTimer !== undefined) {
+      window.clearTimeout(this.refreshTimer);
+      this.refreshTimer = undefined;
+    }
   }
 
   /** Las secuencias de video avisan su avance aquí (sin signals: se llama en cada cuadro). */
